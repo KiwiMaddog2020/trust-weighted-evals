@@ -33,6 +33,12 @@ This is an extract of one operator's personal system, not enterprise infrastruct
 
 Four tests from the source repo are intentionally dropped because they assert pieces that do not ship: two protocol-oracle tests (the dispatch drivers existing on disk, the skill's registration in the source repo's plugin registry) and two weight-apply tests (the shell-side policy reader, and a round-trip through the source repo's weekly retro). Everything else runs verbatim.
 
+## Checks
+
+```bash
+bash bin/check.sh   # pytest suite, then the privacy-hook harness; set PYTHON=/path/to/python to choose an interpreter
+```
+
 Author: Kevin Madson
 
 Write-up: ["An evaluation framework you can trust"](https://kiwimaddog2020.github.io/trust-weighted-evals/)
