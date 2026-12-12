@@ -402,8 +402,10 @@ clamp01(confidence)`.
   (`1 - prod(1 - c)`): two lineages at 0.6 give 0.84. Repeated same-family
   findings do NOT compound; only distinct lineages do.
 - `boosted_force = top_weight * claim_confidence`.
-- `is_adjudicator(engine) = engine_weight(engine) >= max(weights)`, that is
-  Opus or Claude at the top weight (9 in general, still top in UI).
+- `is_adjudicator(engine)` is declared config, never derived from the weights:
+  true only for the policy's `adjudicator` family (default `claude`), and never
+  for a sub-top model of that family (haiku, sonnet). A learned weight tie can
+  never grant the seat.
 
 Verdict per claim (`adjudicate_claim`):
 

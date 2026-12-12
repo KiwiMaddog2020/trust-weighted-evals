@@ -217,7 +217,7 @@ tests. The component that moves the weights ships a 12-test set guarding its
 refusals. The protocol itself is two written specification documents an agent
 follows, guarded by a 30-test set. The easiest piece to check yourself is the
 runnable tool from the same toolchain: a guard that fires the instant before code
-is saved and blocks secrets and personal data, with a [27-case test suite you can
+is committed and blocks common secret and personal-data patterns, with a [27-case test suite you can
 clone and run](https://github.com/KiwiMaddog2020/trust-weighted-evals). The private
 scripts all of this lives in run about thirty-three thousand lines; the full
 private repository is closer to three hundred thousand. Clone the public piece,
