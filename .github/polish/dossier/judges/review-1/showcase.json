@@ -1,0 +1,57 @@
+{
+  "snap": "review-1",
+  "area": "showcase",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md",
+  "rows": [
+    {
+      "id": "showcase.first-impression",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 5. README.md:3 has a strong opening and links the write-up; the write-up is strong (docs/index.md). In the README a reviewer sees no example, no result numbers and no status, so the code's behaviour is visible only through tests. Partly serves: the idea lands, the code does not show itself.",
+      "next": "Add the example and a short results block (example, numbers).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:3",
+        "docs/index.md"
+      ],
+      "v1": {
+        "hook": true,
+        "example": false,
+        "numbers": false
+      }
+    },
+    {
+      "id": "showcase.try-it",
+      "quality": 53,
+      "vision": 0,
+      "why": "Polish craft 5.0, fit 5.5, weight 4. No usage example in README; tests are the only usage docs (tests/test_trio_adjudicate.py:116-185). Does not yet serve a reader who wants to see it work.",
+      "next": "Add a five-line example with its real output (example, output-shown).",
+      "confidence": "high",
+      "evidence": [
+        "tests/test_trio_adjudicate.py:116",
+        "README.md:5"
+      ],
+      "v1": {
+        "example": false,
+        "output-shown": false
+      }
+    },
+    {
+      "id": "showcase.status",
+      "quality": 55,
+      "vision": 0,
+      "why": "Polish craft 5.0, fit 6.0, weight 2. No status or maintenance line anywhere; the page is dated June 2026 (docs/index.md:3). Partly serves.",
+      "next": "Add a status line (status-line).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:3",
+        "README.md:42"
+      ],
+      "v1": {
+        "status-line": false
+      }
+    }
+  ]
+}

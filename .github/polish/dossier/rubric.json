@@ -1,0 +1,397 @@
+{
+  "game": "trust-weighted-evals",
+  "version": 2,
+  "rows": {
+    "docs.readme-first": {
+      "v1": [
+        {
+          "id": "what-why",
+          "text": "First paragraph says what it is and why"
+        },
+        {
+          "id": "quick-start",
+          "text": "Quick start: requirements, one command, expected pass counts"
+        },
+        {
+          "id": "layout",
+          "text": "Layout map of the folders"
+        },
+        {
+          "id": "status-license",
+          "text": "Status and license lines"
+        }
+      ],
+      "craft": []
+    },
+    "docs.claims-match": {
+      "v1": [
+        {
+          "id": "counts-match",
+          "text": "Every count in README and page matches the repo"
+        },
+        {
+          "id": "readme-wording",
+          "text": "README clamp and verbatim lines match the shipped code"
+        },
+        {
+          "id": "protocol-stale",
+          "text": "LOOP_CONTRACT is_adjudicator matches the code"
+        },
+        {
+          "id": "page-wording",
+          "text": "Page hook sentence matches the hook's stated coverage"
+        }
+      ],
+      "craft": []
+    },
+    "docs.scope-honesty": {
+      "v1": [
+        {
+          "id": "names-gate",
+          "text": "README says the doer-not-rater gate is specified, not shipped"
+        },
+        {
+          "id": "names-specs",
+          "text": "README explains the spec files cited in code comments"
+        }
+      ],
+      "craft": []
+    },
+    "docs.docs-index": {
+      "v1": [
+        {
+          "id": "layout-readme",
+          "text": "Folder map in README"
+        },
+        {
+          "id": "reading-order",
+          "text": "Suggested reading order"
+        }
+      ],
+      "craft": []
+    },
+    "writeup.writeup-argument": {
+      "v1": [
+        {
+          "id": "principles-mapped",
+          "text": "Each principle names its mechanism"
+        },
+        {
+          "id": "plain-language",
+          "text": "Readable by a non-specialist"
+        },
+        {
+          "id": "table-sums",
+          "text": "Defect table sums correctly"
+        }
+      ],
+      "craft": []
+    },
+    "writeup.writeup-checkable": {
+      "v1": [
+        {
+          "id": "numbers-match",
+          "text": "Inventory numbers match the repo"
+        },
+        {
+          "id": "unverifiable-marked",
+          "text": "Story and private-system numbers marked as author-reported"
+        },
+        {
+          "id": "link-target",
+          "text": "Hook-suite link points at hooks/"
+        }
+      ],
+      "craft": []
+    },
+    "writeup.page-build": {
+      "v1": [
+        {
+          "id": "meta-complete",
+          "text": "Share meta complete"
+        },
+        {
+          "id": "a11y-basics",
+          "text": "Skip link and lang set"
+        },
+        {
+          "id": "hub-assets-verified",
+          "text": "Hub assets verified live"
+        }
+      ],
+      "craft": []
+    },
+    "writeup.page-links": {
+      "v1": [
+        {
+          "id": "links-checked",
+          "text": "Every link checked against the live site"
+        }
+      ],
+      "craft": []
+    },
+    "core.adjudicator": {
+      "v1": [
+        {
+          "id": "pure",
+          "text": "Predicates are pure and weights passed in"
+        },
+        {
+          "id": "locked",
+          "text": "Adjudicator seat is declared, not derived"
+        },
+        {
+          "id": "refs-shipped",
+          "text": "Comment references explained for the extract"
+        }
+      ],
+      "craft": []
+    },
+    "core.weight-applier": {
+      "v1": [
+        {
+          "id": "refusals-tested",
+          "text": "Every refusal has a test"
+        },
+        {
+          "id": "changelog-path",
+          "text": "Default changelog path is outside docs/"
+        },
+        {
+          "id": "held-item",
+          "text": "Security item held for the owner is closed"
+        }
+      ],
+      "craft": []
+    },
+    "core.policy-config": {
+      "v1": [
+        {
+          "id": "authority-declared",
+          "text": "Authority is declared config"
+        },
+        {
+          "id": "refs-explained",
+          "text": "Missing references explained in README"
+        }
+      ],
+      "craft": []
+    },
+    "core.pipeline": {
+      "v1": [
+        {
+          "id": "fail-closed",
+          "text": "Missing raters and bad scores fail closed"
+        },
+        {
+          "id": "lint-clean",
+          "text": "Clean on ruff E4/E7/E9/F"
+        }
+      ],
+      "craft": []
+    },
+    "protocol.protocol-spec": {
+      "v1": [
+        {
+          "id": "matches-code",
+          "text": "Spec matches shipped code"
+        },
+        {
+          "id": "extract-note",
+          "text": "Extract notes present"
+        },
+        {
+          "id": "house-style",
+          "text": "No em dashes"
+        }
+      ],
+      "craft": []
+    },
+    "protocol.templates": {
+      "v1": [
+        {
+          "id": "schema-tested",
+          "text": "Schema validated by tests"
+        },
+        {
+          "id": "house-style",
+          "text": "No em dashes"
+        }
+      ],
+      "craft": []
+    },
+    "verify.test-suite": {
+      "v1": [
+        {
+          "id": "all-pass",
+          "text": "All tests pass"
+        },
+        {
+          "id": "counts-documented",
+          "text": "Per-file counts documented"
+        },
+        {
+          "id": "regression-pins",
+          "text": "Named bugs have regression tests"
+        }
+      ],
+      "craft": []
+    },
+    "verify.privacy-hook": {
+      "v1": [
+        {
+          "id": "harness-passes",
+          "text": "27-case harness passes"
+        },
+        {
+          "id": "limits-documented",
+          "text": "Coverage limits documented"
+        },
+        {
+          "id": "activation-readme",
+          "text": "README says how to activate the hook"
+        }
+      ],
+      "craft": []
+    },
+    "verify.lint": {
+      "v1": [
+        {
+          "id": "f-set-clean",
+          "text": "Clean on ruff E4/E7/E9/F"
+        },
+        {
+          "id": "config",
+          "text": "Lint config in repo"
+        }
+      ],
+      "craft": []
+    },
+    "verify.local-check": {
+      "v1": [
+        {
+          "id": "one-command",
+          "text": "One command runs everything"
+        },
+        {
+          "id": "documented",
+          "text": "Documented in README"
+        }
+      ],
+      "craft": []
+    },
+    "verify.reproducibility": {
+      "v1": [
+        {
+          "id": "requirements-stated",
+          "text": "Tested Python and pytest versions stated"
+        },
+        {
+          "id": "expected-output",
+          "text": "Expected pass counts stated"
+        }
+      ],
+      "craft": []
+    },
+    "hygiene.privacy-public": {
+      "v1": [
+        {
+          "id": "hook-clean",
+          "text": "No secrets or stray PII"
+        },
+        {
+          "id": "owner-reviewed",
+          "text": "Owner has confirmed the published contact address"
+        }
+      ],
+      "craft": []
+    },
+    "hygiene.security": {
+      "v1": [
+        {
+          "id": "list-args",
+          "text": "Subprocess calls use list arguments"
+        },
+        {
+          "id": "held-item",
+          "text": "Held item closed"
+        }
+      ],
+      "craft": []
+    },
+    "hygiene.tree-hygiene": {
+      "v1": [
+        {
+          "id": "no-stray",
+          "text": "No stray or generated files"
+        },
+        {
+          "id": "ignore-caches",
+          "text": "Caches ignored"
+        }
+      ],
+      "craft": []
+    },
+    "hygiene.license-meta": {
+      "v1": [
+        {
+          "id": "license-in-readme",
+          "text": "README names the license"
+        }
+      ],
+      "craft": []
+    },
+    "hygiene.house-rules": {
+      "v1": [
+        {
+          "id": "rules-written",
+          "text": "Rules written down"
+        },
+        {
+          "id": "rules-kept",
+          "text": "Rules kept in every user-facing file"
+        }
+      ],
+      "craft": []
+    },
+    "showcase.first-impression": {
+      "v1": [
+        {
+          "id": "hook",
+          "text": "Opening says what and why"
+        },
+        {
+          "id": "example",
+          "text": "A runnable example with output"
+        },
+        {
+          "id": "numbers",
+          "text": "Checked numbers on the first screen"
+        }
+      ],
+      "craft": []
+    },
+    "showcase.try-it": {
+      "v1": [
+        {
+          "id": "example",
+          "text": "Copy-paste example in README"
+        },
+        {
+          "id": "output-shown",
+          "text": "Real output shown"
+        }
+      ],
+      "craft": []
+    },
+    "showcase.status": {
+      "v1": [
+        {
+          "id": "status-line",
+          "text": "Status line in README"
+        }
+      ],
+      "craft": []
+    }
+  }
+}

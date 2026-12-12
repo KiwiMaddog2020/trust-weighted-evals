@@ -1,0 +1,86 @@
+{
+  "snap": "review-1",
+  "area": "docs",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md",
+  "rows": [
+    {
+      "id": "docs.readme-first",
+      "quality": 68,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 6.5, weight 5. README.md:3 says what and why in one paragraph; components list a run command each (README.md:7-20); one check command (README.md:39). No requirements, no expected output (the 94 and 27 counts live only in CLAUDE.md:13-14), no layout map, no status or license line. Serves the companion goal partly: a reader can run checks but is not told what a pass looks like.",
+      "next": "Add a quick start with expected counts, a layout map, status and license lines (quick-start, layout, status-license).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:3",
+        "README.md:39",
+        "CLAUDE.md:13"
+      ],
+      "v1": {
+        "what-why": true,
+        "quick-start": false,
+        "layout": false,
+        "status-license": false
+      }
+    },
+    {
+      "id": "docs.claims-match",
+      "quality": 65,
+      "vision": 0,
+      "why": "Polish craft 6.5, fit 6.5, weight 5. Every count checks: adjudicator 513 lines vs roughly 510 (README.md:7), tests 25/12/27/30 = 94, hook harness 27; weights 9/8.5/8 and the UI inversion match adjudicator/trio_policy.json:8-12 and :57-59. Four overstatements: README.md:7 says both readers clamp but only the Python reader ships; README.md:34 says everything else runs verbatim while adjudicator/trio_weight_apply.py:4 carries an extract note (paths adapted, --auto stubbed); protocol/LOOP_CONTRACT.md:405 still gives the old weight-derived is_adjudicator that adjudicator/trio_adjudicate.py:295 replaced; docs/index.md:219 says the hook fires before code is saved and blocks secrets and personal data, while hooks/pre-commit:9 lists what it does not catch. Mostly serves the checkability goal; the four lines above each claim a little more than the repo shows.",
+      "next": "Reword README.md:7 and :34, fix LOOP_CONTRACT.md:405, make one minimal page wording fix (readme-wording, protocol-stale, page-wording).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:7",
+        "README.md:34",
+        "adjudicator/trio_weight_apply.py:4",
+        "protocol/LOOP_CONTRACT.md:405",
+        "adjudicator/trio_adjudicate.py:295",
+        "docs/index.md:219",
+        "hooks/pre-commit:9"
+      ],
+      "v1": {
+        "counts-match": true,
+        "readme-wording": false,
+        "protocol-stale": false,
+        "page-wording": false
+      }
+    },
+    {
+      "id": "docs.scope-honesty",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 4. README.md:30-34 names the dispatch tooling that does not ship; protocol/SKILL.md:10 and protocol/LOOP_CONTRACT.md:20 carry extract notes. Not named: the doer-not-rater gate (goal.py gate, protocol/LOOP_CONTRACT.md:551) is described but not shipped, while README.md:24 lists the principle; code comments cite specs that do not ship (adjudicator/trio_adjudicate.py:12, adjudicator/trio_policy.json:2, adjudicator/weight_sources.json:2). Serves the honesty goal well for tooling, less for the gate and the cited specs.",
+      "next": "Extend What This Is Not with the gate and the cited specs (names-gate, names-specs).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:30",
+        "README.md:24",
+        "protocol/LOOP_CONTRACT.md:551",
+        "adjudicator/trio_adjudicate.py:12",
+        "adjudicator/trio_policy.json:2"
+      ],
+      "v1": {
+        "names-gate": false,
+        "names-specs": false
+      }
+    },
+    {
+      "id": "docs.docs-index",
+      "quality": 65,
+      "vision": 0,
+      "why": "Polish craft 6.5, fit 6.5, weight 2. The folder map exists only in CLAUDE.md:15-23, written for agents; README has no reading order between the write-up, the adjudicator and the 994-line LOOP_CONTRACT. Partly serves: a reviewer can find files but not where to start.",
+      "next": "Add a layout table with a suggested reading order (layout-readme, reading-order).",
+      "confidence": "high",
+      "evidence": [
+        "CLAUDE.md:15",
+        "protocol/LOOP_CONTRACT.md"
+      ],
+      "v1": {
+        "layout-readme": false,
+        "reading-order": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "snap": "review-1",
+  "area": "core",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md",
+  "rows": [
+    {
+      "id": "core.adjudicator",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 5. adjudicator/trio_adjudicate.py keeps predicates pure with I/O only in load_policy (:1-35), locks the adjudicator to a declared family and excludes sub-top models (:295-312), clamps NaN confidences (:114-121), combines per-family bests by noisy-or (:315, :366-372). 25 tests including clamp order (tests/test_trio_adjudicate.py:224). Comments cite docs that do not ship (:12). Serves the objective exactly: disagreement escalates, authority is declared.",
+      "next": "Explain the cited specs in README rather than edit verbatim code (refs-shipped).",
+      "confidence": "high",
+      "evidence": [
+        "adjudicator/trio_adjudicate.py:295",
+        "adjudicator/trio_adjudicate.py:114",
+        "tests/test_trio_adjudicate.py:224"
+      ],
+      "v1": {
+        "pure": true,
+        "locked": true,
+        "refs-shipped": false
+      }
+    },
+    {
+      "id": "core.weight-applier",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 4. adjudicator/trio_weight_apply.py lists its refusals (:20-29) and enforces them (MAX_DELTA 0.1 at :65, MIN_VERIFIED_MATCHES 15 at :67); --auto refuses in this extract (:308); dry run is the default; 12 tests. Its default changelog path is docs/WEIGHTS_CHANGELOG.md (:62), inside the Pages folder, so a real --confirm run would publish it. A security item is held for the owner. Serves the bounded-learning goal; the changelog default fights the publish boundary.",
+      "next": "Owner decision on the changelog path and the held item (changelog-path, held-item).",
+      "confidence": "high",
+      "evidence": [
+        "adjudicator/trio_weight_apply.py:20",
+        "adjudicator/trio_weight_apply.py:62",
+        "adjudicator/trio_weight_apply.py:308",
+        "tests/test_trio_weight_apply.py:120"
+      ],
+      "v1": {
+        "refusals-tested": true,
+        "changelog-path": false,
+        "held-item": false
+      }
+    },
+    {
+      "id": "core.policy-config",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 3. adjudicator/trio_policy.json declares the adjudicator and sensitive authors (:14-15) and per-domain tables (:44-68). Its _comment names bin/lib/trio_policy.sh and a docs spec, neither shipped (:2); the engines block names spawn scripts that do not ship (:24-41), covered in general by README.md:32. Serves trust-as-a-number well.",
+      "next": "Explain the missing references in README (refs-explained).",
+      "confidence": "high",
+      "evidence": [
+        "adjudicator/trio_policy.json:2",
+        "adjudicator/trio_policy.json:14",
+        "README.md:32"
+      ],
+      "v1": {
+        "authority-declared": true,
+        "refs-explained": false
+      }
+    },
+    {
+      "id": "core.pipeline",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 4. pipeline/bin/update_state.py fails closed on a missing rater (tests/test_peer_audit_pipeline.py:275) and rejects inf (tests/test_peer_audit_pipeline.py:519); 27 subprocess tests. Lint: F541 at pipeline/bin/generate_converged_report.py:132; unsorted imports at :22 and pipeline/bin/parse_polish_output.py:29. Serves fail-closed convergence.",
+      "next": "Remove the stray f prefix (lint-clean).",
+      "confidence": "high",
+      "evidence": [
+        "pipeline/bin/update_state.py",
+        "tests/test_peer_audit_pipeline.py:519",
+        "pipeline/bin/generate_converged_report.py:132"
+      ],
+      "v1": {
+        "fail-closed": true,
+        "lint-clean": false
+      }
+    }
+  ]
+}

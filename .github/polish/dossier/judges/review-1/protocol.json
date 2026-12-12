@@ -1,0 +1,45 @@
+{
+  "snap": "review-1",
+  "area": "protocol",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md",
+  "rows": [
+    {
+      "id": "protocol.protocol-spec",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 4. protocol/SKILL.md (364 lines) and protocol/LOOP_CONTRACT.md (994 lines) carry extract notes (SKILL.md:10, LOOP_CONTRACT.md:20) and a 30-test oracle. protocol/LOOP_CONTRACT.md:405 still gives the weight-derived adjudicator predicate the code replaced. 90 em dashes in SKILL.md and 22 in LOOP_CONTRACT.md against the house rule (CLAUDE.md:29). Serves the protocol goal; one stale rule and house-style drift.",
+      "next": "Fix LOOP_CONTRACT.md:405 now (matches-code); em dashes need a text pass with the oracle run (house-style).",
+      "confidence": "high",
+      "evidence": [
+        "protocol/SKILL.md:10",
+        "protocol/LOOP_CONTRACT.md:405",
+        "CLAUDE.md:29",
+        "tests/test_forge_skill.py"
+      ],
+      "v1": {
+        "matches-code": false,
+        "extract-note": true,
+        "house-style": false
+      }
+    },
+    {
+      "id": "protocol.templates",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 2. pipeline/templates prompts anchor the bar before scoring (pipeline/templates/CODEX_PROMPT_code.md:20); the state schema is validated by tests (tests/test_peer_audit_pipeline.py:475). Em dashes: 13 in CODEX_PROMPT_code.md, 12 in CODEX_PROMPT_plan.md. Serves the pipeline.",
+      "next": "House-style pass with tests (house-style).",
+      "confidence": "high",
+      "evidence": [
+        "pipeline/templates/CODEX_PROMPT_code.md:20",
+        "pipeline/templates/state_schema.json",
+        "tests/test_peer_audit_pipeline.py:475"
+      ],
+      "v1": {
+        "schema-tested": true,
+        "house-style": false
+      }
+    }
+  ]
+}
