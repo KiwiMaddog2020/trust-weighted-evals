@@ -1,0 +1,975 @@
+{
+ "repo": "trust-weighted-evals",
+ "game": "trust-weighted-evals",
+ "title": "Trust Weighted Evals",
+ "eyebrow": "Polish dossier",
+ "round": 1,
+ "bars": {
+  "overall": 85,
+  "floor": 7,
+  "w5": 8
+ },
+ "themes": [
+  {
+   "id": "docs",
+   "name": "Documentation",
+   "why": "A stranger has to understand what ships and how to check it in two minutes.",
+   "categories": [
+    {
+     "id": "readme-first",
+     "name": "README first screen",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 5,
+     "weight_why": "The portfolio and the write-up both link here; the README is the first thing read.",
+     "craft_note": "README.md:5 adds a dated status line; README.md:7-17 a quick start with tested versions and the expected 94 and 27 counts; README.md:67-78 a layout table; README.md:102 a license line. The intro paragraph (README.md:3) is still one long sentence chain.",
+     "fit_note": "Serves the companion goal: a reader can now run the checks and tell a good run.",
+     "evidence": [
+      "README.md:5",
+      "README.md:9",
+      "README.md:17",
+      "README.md:67",
+      "README.md:102"
+     ],
+     "planned": "What it is, why, quick start with requirements and expected counts, layout, status and license, all on the first screen.",
+     "v1": [
+      {
+       "id": "what-why",
+       "text": "First paragraph says what it is and why",
+       "met": true
+      },
+      {
+       "id": "quick-start",
+       "text": "Quick start: requirements, one command, expected pass counts",
+       "met": true
+      },
+      {
+       "id": "layout",
+       "text": "Layout map of the folders",
+       "met": true
+      },
+      {
+       "id": "status-license",
+       "text": "Status and license lines",
+       "met": true
+      }
+     ],
+     "next": "Hold; a shorter intro sentence is a Round 2 owner choice.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "claims-match",
+     "name": "Claims match code and data",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 5,
+     "weight_why": "The repo exists so readers can check the write-up; a wrong claim undercuts the whole point.",
+     "craft_note": "All four overstatements fixed at HEAD: README.md:50 now says the policy reader clamps and the shell reader is not shipped; README.md:94 names the weight applier's adaptations instead of verbatim; protocol/LOOP_CONTRACT.md:405 now describes the declared, family-locked adjudicator that adjudicator/trio_adjudicate.py:295 implements; docs/index.md:220 says the hook blocks common secret and personal-data patterns before a commit, matching hooks/pre-commit:9. Counts re-checked: 513 lines, 25/12/27/30 = 94 tests, 27 hook cases. The page's story numbers still rest on records not in the repo (tracked under writeup-checkable).",
+     "fit_note": "Serves checkability: every shipped mechanism claim now matches the code.",
+     "evidence": [
+      "README.md:50",
+      "README.md:94",
+      "protocol/LOOP_CONTRACT.md:405",
+      "adjudicator/trio_adjudicate.py:295",
+      "docs/index.md:220",
+      "hooks/pre-commit:9"
+     ],
+     "planned": "Every number and mechanism claimed in README, protocol and page is true of the shipped files, or says where it lives.",
+     "v1": [
+      {
+       "id": "counts-match",
+       "text": "Every count in README and page matches the repo",
+       "met": true
+      },
+      {
+       "id": "readme-wording",
+       "text": "README clamp and verbatim lines match the shipped code",
+       "met": true
+      },
+      {
+       "id": "protocol-stale",
+       "text": "LOOP_CONTRACT is_adjudicator matches the code",
+       "met": true
+      },
+      {
+       "id": "page-wording",
+       "text": "Page hook sentence matches the hook's stated coverage",
+       "met": true
+      }
+     ],
+     "next": "Hold; the remaining unverifiable numbers are tracked under writeup-checkable.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "scope-honesty",
+     "name": "What ships and what does not",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "An extract is only honest if the reader can tell shipped code from described code.",
+     "craft_note": "README.md:88 says which principles shipped code enforces and which the source system's gate enforces; README.md:92 names the gate (goal.py gate), the shell reader and the cited specs that do not ship. Code comments still point at those files (adjudicator/trio_adjudicate.py:12), now explained.",
+     "fit_note": "Serves the honest-extract goal.",
+     "evidence": [
+      "README.md:88",
+      "README.md:92",
+      "adjudicator/trio_adjudicate.py:12"
+     ],
+     "planned": "README says which principles are enforced by shipped code and which by source-system code, and explains the cited specs.",
+     "v1": [
+      {
+       "id": "names-gate",
+       "text": "README says the doer-not-rater gate is specified, not shipped",
+       "met": true
+      },
+      {
+       "id": "names-specs",
+       "text": "README explains the spec files cited in code comments",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "docs-index",
+     "name": "Reading order and layout",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "Helps a cold reader, but the repo is small enough to browse.",
+     "craft_note": "README.md:67-78 gives a layout and reading-order table, from the write-up to the adjudicator, policy, applier, pipeline and contract. LOOP_CONTRACT is still 994 lines with only a section hint.",
+     "fit_note": "Serves a cold reader.",
+     "evidence": [
+      "README.md:67",
+      "protocol/LOOP_CONTRACT.md"
+     ],
+     "planned": "A short layout and suggested reading order in README.",
+     "v1": [
+      {
+       "id": "layout-readme",
+       "text": "Folder map in README",
+       "met": true
+      },
+      {
+       "id": "reading-order",
+       "text": "Suggested reading order",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "writeup",
+   "name": "Published write-up",
+   "why": "The live page is what most readers see; the repo backs it.",
+   "categories": [
+    {
+     "id": "writeup-argument",
+     "name": "Argument and clarity",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 5,
+     "weight_why": "The write-up is the showcase piece the portfolio points to.",
+     "craft_note": "docs/index.md states five principles, each tied to a mechanism; a primer for forwarded readers (docs/index.md:12); the self-review story with a table that sums 4+10+6+1=21 (docs/index.md:161-167); one design rule called out (docs/index.md:190). Weak point: the defect story rests on records that are not in this repo.",
+     "fit_note": "Serves the goal directly: a non-specialist can follow it and a specialist can check most of it.",
+     "evidence": [
+      "docs/index.md:12",
+      "docs/index.md:161",
+      "docs/index.md:190"
+     ],
+     "planned": "Every principle maps to shipped code or a named spec, and every story number has a source.",
+     "v1": [
+      {
+       "id": "principles-mapped",
+       "text": "Each principle names its mechanism",
+       "met": true
+      },
+      {
+       "id": "plain-language",
+       "text": "Readable by a non-specialist",
+       "met": true
+      },
+      {
+       "id": "table-sums",
+       "text": "Defect table sums correctly",
+       "met": true
+      }
+     ],
+     "next": "Hold; story sources are tracked under writeup-checkable.",
+     "cost": "M",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "writeup-checkable",
+     "name": "Checkable numbers",
+     "craft": 7.5,
+     "fit": 7.5,
+     "weight": 4,
+     "weight_why": "The page invites readers to prove it wrong, so its numbers must be traceable.",
+     "craft_note": "The inventory at docs/index.md:211-224 matches the repo (510 lines, 27, 12, 30, 27). The 21-defect tally (docs/index.md:167) and the private-system line counts (docs/index.md:222) cannot be checked from this repo and are not marked as author-reported. The 27-case link at docs/index.md:220 points at the repo root, not hooks/.",
+     "fit_note": "Serves checkability for code facts; the story numbers rely on trust.",
+     "evidence": [
+      "docs/index.md:211",
+      "docs/index.md:167",
+      "docs/index.md:222"
+     ],
+     "planned": "Every number either matches the repo or is marked as from the private records.",
+     "v1": [
+      {
+       "id": "numbers-match",
+       "text": "Inventory numbers match the repo",
+       "met": true
+      },
+      {
+       "id": "unverifiable-marked",
+       "text": "Story and private-system numbers marked as author-reported",
+       "met": false
+      },
+      {
+       "id": "link-target",
+       "text": "Hook-suite link points at hooks/",
+       "met": false
+      }
+     ],
+     "next": "Owner decision on marking or publishing the run records (unverifiable-marked); point the hook link at hooks/ (link-target).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "page-build",
+     "name": "Page build and markup",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "The page has to render well when shared, but the content matters more.",
+     "craft_note": "docs/_layouts/default.html has a skip link (:50), theme set before first paint (:38), OG and Twitter meta with image size (:12-29), JSON-LD (:42-47) and a canonical link (:11). CSS, JS and fonts come from the hub site in another repo (:39-40), so this repo alone does not render. Read time says 8 min for about 2,360 words (docs/index.md:10).",
+     "fit_note": "Serves sharing well; depends on another repo for its look.",
+     "evidence": [
+      "docs/_layouts/default.html:11",
+      "docs/_layouts/default.html:38",
+      "docs/_layouts/default.html:50",
+      "docs/index.md:10"
+     ],
+     "planned": "Page renders and shares cleanly, hub dependency documented.",
+     "v1": [
+      {
+       "id": "meta-complete",
+       "text": "Share meta complete",
+       "met": true
+      },
+      {
+       "id": "a11y-basics",
+       "text": "Skip link and lang set",
+       "met": true
+      },
+      {
+       "id": "hub-assets-verified",
+       "text": "Hub assets verified live",
+       "met": false
+      }
+     ],
+     "next": "Verify the hub assets load on the live page (hub-assets-verified).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "medium"
+    },
+    {
+     "id": "page-links",
+     "name": "Page links",
+     "craft": 7.0,
+     "fit": 7.5,
+     "weight": 2,
+     "weight_why": "Broken links hurt, but there are few of them.",
+     "craft_note": "Links to the repo and GitHub profile (docs/_layouts/default.html:55-56) and to the hub root (docs/_layouts/default.html:60 and :66, docs/index.md:233). The live site could not be loaded from this session and the hub repo was not readable, so no link was checked live.",
+     "fit_note": "Serves navigation; unchecked.",
+     "evidence": [
+      "docs/_layouts/default.html:55",
+      "docs/index.md:233"
+     ],
+     "planned": "Every link on the page checked live.",
+     "v1": [
+      {
+       "id": "links-checked",
+       "text": "Every link checked against the live site",
+       "met": false
+      }
+     ],
+     "next": "Check links from a machine that can reach the site (links-checked).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "core",
+   "name": "Adjudicator and weights",
+   "why": "The code the write-up is about.",
+   "categories": [
+    {
+     "id": "adjudicator",
+     "name": "Trust-weighted adjudicator",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 5,
+     "weight_why": "The core claim of the project lives in this file.",
+     "craft_note": "adjudicator/trio_adjudicate.py keeps predicates pure with I/O only in load_policy (:1-35), locks the adjudicator to a declared family and excludes sub-top models (:295-312), clamps NaN confidences (:114-121), combines per-family bests by noisy-or (:315, :366-372). 25 tests including clamp order (tests/test_trio_adjudicate.py:224). Comments cite docs that do not ship (:12); README.md:92 now explains them.",
+     "fit_note": "Serves the objective exactly: disagreement escalates, authority is declared; the README example shows it run (README.md:19-46).",
+     "evidence": [
+      "adjudicator/trio_adjudicate.py:295",
+      "adjudicator/trio_adjudicate.py:114",
+      "tests/test_trio_adjudicate.py:224",
+      "README.md:92"
+     ],
+     "planned": "Pure, locked, tested, and its comments point only at shipped files or say they do not ship.",
+     "v1": [
+      {
+       "id": "pure",
+       "text": "Predicates are pure and weights passed in",
+       "met": true
+      },
+      {
+       "id": "locked",
+       "text": "Adjudicator seat is declared, not derived",
+       "met": true
+      },
+      {
+       "id": "refs-shipped",
+       "text": "Comment references explained for the extract",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "weight-applier",
+     "name": "Weight applier",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "Principle five rests on this file refusing bad changes.",
+     "craft_note": "adjudicator/trio_weight_apply.py lists its refusals (:20-29) and enforces them (MAX_DELTA 0.1 at :65, MIN_VERIFIED_MATCHES 15 at :67); --auto refuses in this extract (:308); dry run is the default; 12 tests. Its default changelog path is docs/WEIGHTS_CHANGELOG.md (:62), inside the Pages folder, so a real --confirm run would publish it. A security item is held for the owner.",
+     "fit_note": "Serves the bounded-learning goal; the changelog default fights the publish boundary.",
+     "evidence": [
+      "adjudicator/trio_weight_apply.py:20",
+      "adjudicator/trio_weight_apply.py:62",
+      "adjudicator/trio_weight_apply.py:308",
+      "tests/test_trio_weight_apply.py:120"
+     ],
+     "planned": "Refusals tested, changelog lands outside the published folder, held item closed.",
+     "v1": [
+      {
+       "id": "refusals-tested",
+       "text": "Every refusal has a test",
+       "met": true
+      },
+      {
+       "id": "changelog-path",
+       "text": "Default changelog path is outside docs/",
+       "met": false
+      },
+      {
+       "id": "held-item",
+       "text": "Security item held for the owner is closed",
+       "met": false
+      }
+     ],
+     "next": "Owner decision on the changelog path and the held item (changelog-path, held-item).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "policy-config",
+     "name": "Policy config",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 3,
+     "weight_why": "Trust as config is a principle, but the file is small.",
+     "craft_note": "adjudicator/trio_policy.json declares the adjudicator and sensitive authors (:14-15) and per-domain tables (:44-68). Its comments still name the shell reader and a docs spec (:2) and spawn scripts (:24-41) that do not ship; README.md:92 now says so.",
+     "fit_note": "Serves trust-as-a-number; references now explained for the extract.",
+     "evidence": [
+      "adjudicator/trio_policy.json:2",
+      "adjudicator/trio_policy.json:14",
+      "README.md:92"
+     ],
+     "planned": "Declared authority, domain tables, and every reference explained for the extract.",
+     "v1": [
+      {
+       "id": "authority-declared",
+       "text": "Authority is declared config",
+       "met": true
+      },
+      {
+       "id": "refs-explained",
+       "text": "Missing references explained in README",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "pipeline",
+     "name": "N-rater pipeline",
+     "craft": 8.5,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "The convergence gate is where scores become decisions.",
+     "craft_note": "pipeline/bin/update_state.py fails closed on a missing rater (tests/test_peer_audit_pipeline.py:275) and rejects inf (tests/test_peer_audit_pipeline.py:519); 27 subprocess tests pass. ruff E4/E7/E9/F is clean after the F541 fix at pipeline/bin/generate_converged_report.py:132; unsorted imports remain under ruff's broader defaults (:22).",
+     "fit_note": "Serves fail-closed convergence.",
+     "evidence": [
+      "pipeline/bin/update_state.py",
+      "tests/test_peer_audit_pipeline.py:519",
+      "pipeline/bin/generate_converged_report.py:132"
+     ],
+     "planned": "Fail-closed, tested, lint clean on the classic rule set.",
+     "v1": [
+      {
+       "id": "fail-closed",
+       "text": "Missing raters and bad scores fail closed",
+       "met": true
+      },
+      {
+       "id": "lint-clean",
+       "text": "Clean on ruff E4/E7/E9/F",
+       "met": true
+      }
+     ],
+     "next": "Hold; import order goes with the lint config (verify.lint).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "protocol",
+   "name": "Protocol docs",
+   "why": "The spec agents follow; the README calls it part of the product.",
+   "categories": [
+    {
+     "id": "protocol-spec",
+     "name": "SKILL and LOOP_CONTRACT",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "The protocol is shipped as a product and guarded by tests.",
+     "craft_note": "protocol/LOOP_CONTRACT.md:405 now matches the family-locked predicate in adjudicator/trio_adjudicate.py:295; the 30-test oracle still passes. 90 em dashes in SKILL.md and 22 in LOOP_CONTRACT.md remain against CLAUDE.md:29; both docs are dense for a cold reader.",
+     "fit_note": "Serves the protocol goal; house style still drifts.",
+     "evidence": [
+      "protocol/LOOP_CONTRACT.md:405",
+      "protocol/SKILL.md:10",
+      "CLAUDE.md:29",
+      "tests/test_forge_skill.py"
+     ],
+     "planned": "Spec matches the code and the house style.",
+     "v1": [
+      {
+       "id": "matches-code",
+       "text": "Spec matches shipped code",
+       "met": true
+      },
+      {
+       "id": "extract-note",
+       "text": "Extract notes present",
+       "met": true
+      },
+      {
+       "id": "house-style",
+       "text": "No em dashes",
+       "met": false
+      }
+     ],
+     "next": "Em-dash pass with the oracle run after each file (house-style).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "templates",
+     "name": "Prompt templates and schema",
+     "craft": 7.5,
+     "fit": 7.5,
+     "weight": 2,
+     "weight_why": "Supporting files for the pipeline.",
+     "craft_note": "pipeline/templates prompts anchor the bar before scoring (pipeline/templates/CODEX_PROMPT_code.md:20); the state schema is validated by tests (tests/test_peer_audit_pipeline.py:475). Em dashes: 13 in CODEX_PROMPT_code.md, 12 in CODEX_PROMPT_plan.md.",
+     "fit_note": "Serves the pipeline.",
+     "evidence": [
+      "pipeline/templates/CODEX_PROMPT_code.md:20",
+      "pipeline/templates/state_schema.json",
+      "tests/test_peer_audit_pipeline.py:475"
+     ],
+     "planned": "Schema tested, house style kept.",
+     "v1": [
+      {
+       "id": "schema-tested",
+       "text": "Schema validated by tests",
+       "met": true
+      },
+      {
+       "id": "house-style",
+       "text": "No em dashes",
+       "met": false
+      }
+     ],
+     "next": "House-style pass with tests (house-style).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "name": "Tests and checks",
+   "why": "The repo asks readers to run it; the checks are the proof.",
+   "categories": [
+    {
+     "id": "test-suite",
+     "name": "Test suite",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 5,
+     "weight_why": "Clone and run the tests is the page's call to action.",
+     "craft_note": "python3 -m pytest tests -q: 94 passed in 2.1 s at BASE (30 + 27 + 25 + 12, matching README.md:50-60; expected counts now also in README.md:17). Regressions pin named bugs: inf scores (tests/test_peer_audit_pipeline.py:519), absent rater (:275), family-locked seat (tests/test_trio_adjudicate.py:47). The protocol oracle is mostly text assertions (tests/test_forge_skill.py:120-584).",
+     "fit_note": "Serves the prove-it-wrong goal directly.",
+     "evidence": [
+      "tests/test_peer_audit_pipeline.py:519",
+      "tests/test_trio_adjudicate.py:47",
+      "tests/test_forge_skill.py:120"
+     ],
+     "planned": "Fast, green, every published count matches, every named bug pinned.",
+     "v1": [
+      {
+       "id": "all-pass",
+       "text": "All tests pass",
+       "met": true
+      },
+      {
+       "id": "counts-documented",
+       "text": "Per-file counts documented",
+       "met": true
+      },
+      {
+       "id": "regression-pins",
+       "text": "Named bugs have regression tests",
+       "met": true
+      }
+     ],
+     "next": "Hold; state expected counts in README (see readme-first).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "privacy-hook",
+     "name": "Privacy hook and harness",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 4,
+     "weight_why": "The page calls this the easiest piece to check yourself.",
+     "craft_note": "hooks/pre-commit states coverage and limits (:9-19) and reports a match number and category, never the value; harness 27 passed, 0 failed at HEAD. README.md:64 now gives the activation command and points at the limits. The allowlist is still line-global (documented at :22-29).",
+     "fit_note": "Serves the checkable-tool goal; a reader can now turn it on.",
+     "evidence": [
+      "hooks/pre-commit:9",
+      "README.md:64",
+      "hooks/test-pre-commit.sh"
+     ],
+     "planned": "Harness green, limits stated, activation in README.",
+     "v1": [
+      {
+       "id": "harness-passes",
+       "text": "27-case harness passes",
+       "met": true
+      },
+      {
+       "id": "limits-documented",
+       "text": "Coverage limits documented",
+       "met": true
+      },
+      {
+       "id": "activation-readme",
+       "text": "README says how to activate the hook",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "lint",
+     "name": "Lint",
+     "craft": 7.0,
+     "fit": 7.0,
+     "weight": 2,
+     "weight_why": "Code hygiene signal for reviewers; tests carry the correctness load.",
+     "craft_note": "ruff E4/E7/E9/F is clean at HEAD (F541 fixed at pipeline/bin/generate_converged_report.py:132). ruff 0.16.9 defaults still report 19 (9 PLW1510, 2 PLR0124 that are intentional NaN checks at adjudicator/trio_adjudicate.py:119, 2 I001, others). No lint config in the repo.",
+     "fit_note": "Partly serves: the classic set is clean, the broader default is not agreed.",
+     "evidence": [
+      "pipeline/bin/generate_converged_report.py:132",
+      "adjudicator/trio_adjudicate.py:119"
+     ],
+     "planned": "Clean on a stated rule set, with a config.",
+     "v1": [
+      {
+       "id": "f-set-clean",
+       "text": "Clean on ruff E4/E7/E9/F",
+       "met": true
+      },
+      {
+       "id": "config",
+       "text": "Lint config in repo",
+       "met": false
+      }
+     ],
+     "next": "Agree a rule set with the owner and add a config (config).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "local-check",
+     "name": "Local check script",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 3,
+     "weight_why": "The house rule replaces CI with this script.",
+     "craft_note": "bin/check.sh runs pytest then the hook harness with a PYTHON override (bin/check.sh:5-7); about 4 s. No CI by house rule (CLAUDE.md:28).",
+     "fit_note": "Serves the no-CI rule well.",
+     "evidence": [
+      "bin/check.sh:5",
+      "CLAUDE.md:28"
+     ],
+     "planned": "One command, documented, fast.",
+     "v1": [
+      {
+       "id": "one-command",
+       "text": "One command runs everything",
+       "met": true
+      },
+      {
+       "id": "documented",
+       "text": "Documented in README",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "reproducibility",
+     "name": "Requirements and expected output",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "A reader on another machine needs to know what to install and what a pass looks like.",
+     "craft_note": "README.md:9 names Python 3 with pytest, bash and git, the tested versions (Python 3.13, pytest 9.1, Linux) and the optional jsonschema; README.md:17 gives the expected counts. Only one platform and version were tested.",
+     "fit_note": "Serves a reader on another machine.",
+     "evidence": [
+      "README.md:9",
+      "README.md:17"
+     ],
+     "planned": "Tested versions and expected counts stated.",
+     "v1": [
+      {
+       "id": "requirements-stated",
+       "text": "Tested Python and pytest versions stated",
+       "met": true
+      },
+      {
+       "id": "expected-output",
+       "text": "Expected pass counts stated",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "hygiene",
+   "name": "Repo hygiene and safety",
+   "why": "A public repo has to be clean, safe and clearly licensed.",
+   "categories": [
+    {
+     "id": "privacy-public",
+     "name": "Privacy in a public repo",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "Public repo; personal data must be deliberate.",
+     "craft_note": "No employer named; hook rules find no secrets. The author name is public (README.md:106, LICENSE:3). The page carries a contact address on purpose, allowlisted for the hook (docs/index.md:20). A policy comment mentions the owner's plan tier (adjudicator/trio_policy.json:37) and the changelog writer records the owner's first name (adjudicator/trio_weight_apply.py:328).",
+     "fit_note": "Serves the public-flip goal; the contact address is a deliberate owner choice.",
+     "evidence": [
+      "docs/index.md:20",
+      "adjudicator/trio_policy.json:37",
+      "adjudicator/trio_weight_apply.py:328"
+     ],
+     "planned": "Only deliberate, owner-approved personal data.",
+     "v1": [
+      {
+       "id": "hook-clean",
+       "text": "No secrets or stray PII",
+       "met": true
+      },
+      {
+       "id": "owner-reviewed",
+       "text": "Owner has confirmed the published contact address",
+       "met": false
+      }
+     ],
+     "next": "Owner confirms the page contact address (owner-reviewed).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "medium"
+    },
+    {
+     "id": "security",
+     "name": "Security",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "Safety boundaries are the subject; the code should not undercut them.",
+     "craft_note": "Subprocess calls use list arguments (adjudicator/trio_weight_apply.py:97); refusals exit non-zero; the hook never echoes matched values. A security item is held for the owner (local CLI, low severity).",
+     "fit_note": "Serves the safety story; one held item.",
+     "evidence": [
+      "adjudicator/trio_weight_apply.py:97",
+      "hooks/pre-commit"
+     ],
+     "planned": "No open security items.",
+     "v1": [
+      {
+       "id": "list-args",
+       "text": "Subprocess calls use list arguments",
+       "met": true
+      },
+      {
+       "id": "held-item",
+       "text": "Held item closed",
+       "met": false
+      }
+     ],
+     "next": "Owner decides the fix for the held item (held-item).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "medium"
+    },
+    {
+     "id": "tree-hygiene",
+     "name": "Tree hygiene",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 2,
+     "weight_why": "Clutter costs little here.",
+     "craft_note": ".gitignore covers caches (.gitignore:1-3); 28 tracked files, none generated or stray. adjudicator/trio_weight_apply.py has a shebang but is not executable (ruff EXE001).",
+     "fit_note": "Serves a clean first look.",
+     "evidence": [
+      ".gitignore:1",
+      "adjudicator/trio_weight_apply.py:1"
+     ],
+     "planned": "No stray files, caches ignored.",
+     "v1": [
+      {
+       "id": "no-stray",
+       "text": "No stray or generated files",
+       "met": true
+      },
+      {
+       "id": "ignore-caches",
+       "text": "Caches ignored",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "license-meta",
+     "name": "License visibility",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 2,
+     "weight_why": "Readers want to know reuse terms; the file exists.",
+     "craft_note": "README.md:102 names the MIT license and points at LICENSE (LICENSE:1-3, unchanged).",
+     "fit_note": "Serves reuse.",
+     "evidence": [
+      "README.md:102",
+      "LICENSE:1"
+     ],
+     "planned": "License named in README.",
+     "v1": [
+      {
+       "id": "license-in-readme",
+       "text": "README names the license",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "house-rules",
+     "name": "House rules kept",
+     "craft": 7.0,
+     "fit": 7.5,
+     "weight": 2,
+     "weight_why": "The repo's own rules are a quality signal for agent-written work.",
+     "craft_note": "CLAUDE.md:25-40 sets clear rules and invariants. The em-dash rule holds in README and the page (0 each) but not in protocol/ and pipeline/templates/ (125 in total).",
+     "fit_note": "Serves the agent-discipline story partly.",
+     "evidence": [
+      "CLAUDE.md:25",
+      "protocol/SKILL.md"
+     ],
+     "planned": "Every user-facing file follows the house rules.",
+     "v1": [
+      {
+       "id": "rules-written",
+       "text": "Rules written down",
+       "met": true
+      },
+      {
+       "id": "rules-kept",
+       "text": "Rules kept in every user-facing file",
+       "met": false
+      }
+     ],
+     "next": "Em-dash pass on protocol and templates with the oracle run (rules-kept).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "showcase",
+   "name": "Showcase readiness",
+   "why": "A hiring reviewer opens this cold from the portfolio.",
+   "categories": [
+    {
+     "id": "first-impression",
+     "name": "Two-minute impression",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 5,
+     "weight_why": "This is the bar the portfolio sets.",
+     "craft_note": "The first screen now has the hook (README.md:3), a dated status with the checked counts (README.md:5), a three-command quick start (README.md:7-17) and, just below, a runnable example with its output (README.md:19-46). The defect story's numbers still live only on the page.",
+     "fit_note": "Serves the showcase bar: the idea and the code both show themselves.",
+     "evidence": [
+      "README.md:3",
+      "README.md:5",
+      "README.md:19"
+     ],
+     "planned": "Idea, a runnable example, the checked numbers and status, on the first screen.",
+     "v1": [
+      {
+       "id": "hook",
+       "text": "Opening says what and why",
+       "met": true
+      },
+      {
+       "id": "example",
+       "text": "A runnable example with output",
+       "met": true
+      },
+      {
+       "id": "numbers",
+       "text": "Checked numbers on the first screen",
+       "met": true
+      }
+     ],
+     "next": "Hold; story records tracked under writeup-checkable.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "try-it",
+     "name": "Runnable example",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "Seeing the adjudicator decide is the fastest proof of the idea.",
+     "craft_note": "README.md:19-46 gives a copy-paste adjudicator example and its real output, run at HEAD from the repo root, then says in plain words what each verdict means.",
+     "fit_note": "Serves a reader who wants to see it work.",
+     "evidence": [
+      "README.md:19",
+      "README.md:46",
+      "adjudicator/trio_adjudicate.py"
+     ],
+     "planned": "A copy-paste example with its real output.",
+     "v1": [
+      {
+       "id": "example",
+       "text": "Copy-paste example in README",
+       "met": true
+      },
+      {
+       "id": "output-shown",
+       "text": "Real output shown",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "status",
+     "name": "Status line",
+     "craft": 7.5,
+     "fit": 7.5,
+     "weight": 2,
+     "weight_why": "Tells a reader whether to expect changes.",
+     "craft_note": "README.md:5 gives the publish month and the date the checks last passed. It does not say whether changes are expected.",
+     "fit_note": "Serves a reader deciding whether the repo is alive.",
+     "evidence": [
+      "README.md:5"
+     ],
+     "planned": "One line on status.",
+     "v1": [
+      {
+       "id": "status-line",
+       "text": "Status line in README",
+       "met": true
+      }
+     ],
+     "next": "Owner may add a maintenance intent line.",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    }
+   ]
+  }
+ ]
+}

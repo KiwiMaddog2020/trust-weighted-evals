@@ -1,0 +1,89 @@
+{
+  "snap": "review-2",
+  "area": "hygiene",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md",
+  "rows": [
+    {
+      "id": "hygiene.privacy-public",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 4. No employer named; hook rules find no secrets. The author name is public (README.md:106, LICENSE:3). The page carries a contact address on purpose, allowlisted for the hook (docs/index.md:20). A policy comment mentions the owner's plan tier (adjudicator/trio_policy.json:37) and the changelog writer records the owner's first name (adjudicator/trio_weight_apply.py:328). Serves the public-flip goal; the contact address is a deliberate owner choice.",
+      "next": "Owner confirms the page contact address (owner-reviewed).",
+      "confidence": "medium",
+      "evidence": [
+        "docs/index.md:20",
+        "adjudicator/trio_policy.json:37",
+        "adjudicator/trio_weight_apply.py:328"
+      ],
+      "v1": {
+        "hook-clean": true,
+        "owner-reviewed": false
+      }
+    },
+    {
+      "id": "hygiene.security",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 3. Subprocess calls use list arguments (adjudicator/trio_weight_apply.py:97); refusals exit non-zero; the hook never echoes matched values. A security item is held for the owner (local CLI, low severity). Serves the safety story; one held item.",
+      "next": "Owner decides the fix for the held item (held-item).",
+      "confidence": "medium",
+      "evidence": [
+        "adjudicator/trio_weight_apply.py:97",
+        "hooks/pre-commit"
+      ],
+      "v1": {
+        "list-args": true,
+        "held-item": false
+      }
+    },
+    {
+      "id": "hygiene.tree-hygiene",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 2. .gitignore covers caches (.gitignore:1-3); 28 tracked files, none generated or stray. adjudicator/trio_weight_apply.py has a shebang but is not executable (ruff EXE001). Serves a clean first look.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        ".gitignore:1",
+        "adjudicator/trio_weight_apply.py:1"
+      ],
+      "v1": {
+        "no-stray": true,
+        "ignore-caches": true
+      }
+    },
+    {
+      "id": "hygiene.license-meta",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 2. README.md:102 names the MIT license and points at LICENSE (LICENSE:1-3, unchanged). Serves reuse.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:102",
+        "LICENSE:1"
+      ],
+      "v1": {
+        "license-in-readme": true
+      }
+    },
+    {
+      "id": "hygiene.house-rules",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 2. CLAUDE.md:25-40 sets clear rules and invariants. The em-dash rule holds in README and the page (0 each) but not in protocol/ and pipeline/templates/ (125 in total). Serves the agent-discipline story partly.",
+      "next": "Em-dash pass on protocol and templates with the oracle run (rules-kept).",
+      "confidence": "high",
+      "evidence": [
+        "CLAUDE.md:25",
+        "protocol/SKILL.md"
+      ],
+      "v1": {
+        "rules-written": true,
+        "rules-kept": false
+      }
+    }
+  ]
+}

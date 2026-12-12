@@ -1,0 +1,85 @@
+{
+  "snap": "review-2",
+  "area": "docs",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md",
+  "rows": [
+    {
+      "id": "docs.readme-first",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. README.md:5 adds a dated status line; README.md:7-17 a quick start with tested versions and the expected 94 and 27 counts; README.md:67-78 a layout table; README.md:102 a license line. The intro paragraph (README.md:3) is still one long sentence chain. Serves the companion goal: a reader can now run the checks and tell a good run.",
+      "next": "Hold; a shorter intro sentence is a Round 2 owner choice.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:5",
+        "README.md:9",
+        "README.md:17",
+        "README.md:67",
+        "README.md:102"
+      ],
+      "v1": {
+        "what-why": true,
+        "quick-start": true,
+        "layout": true,
+        "status-license": true
+      }
+    },
+    {
+      "id": "docs.claims-match",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. All four overstatements fixed at HEAD: README.md:50 now says the policy reader clamps and the shell reader is not shipped; README.md:94 names the weight applier's adaptations instead of verbatim; protocol/LOOP_CONTRACT.md:405 now describes the declared, family-locked adjudicator that adjudicator/trio_adjudicate.py:295 implements; docs/index.md:220 says the hook blocks common secret and personal-data patterns before a commit, matching hooks/pre-commit:9. Counts re-checked: 513 lines, 25/12/27/30 = 94 tests, 27 hook cases. The page's story numbers still rest on records not in the repo (tracked under writeup-checkable). Serves checkability: every shipped mechanism claim now matches the code.",
+      "next": "Hold; the remaining unverifiable numbers are tracked under writeup-checkable.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:50",
+        "README.md:94",
+        "protocol/LOOP_CONTRACT.md:405",
+        "adjudicator/trio_adjudicate.py:295",
+        "docs/index.md:220",
+        "hooks/pre-commit:9"
+      ],
+      "v1": {
+        "counts-match": true,
+        "readme-wording": true,
+        "protocol-stale": true,
+        "page-wording": true
+      }
+    },
+    {
+      "id": "docs.scope-honesty",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. README.md:88 says which principles shipped code enforces and which the source system's gate enforces; README.md:92 names the gate (goal.py gate), the shell reader and the cited specs that do not ship. Code comments still point at those files (adjudicator/trio_adjudicate.py:12), now explained. Serves the honest-extract goal.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:88",
+        "README.md:92",
+        "adjudicator/trio_adjudicate.py:12"
+      ],
+      "v1": {
+        "names-gate": true,
+        "names-specs": true
+      }
+    },
+    {
+      "id": "docs.docs-index",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 2. README.md:67-78 gives a layout and reading-order table, from the write-up to the adjudicator, policy, applier, pipeline and contract. LOOP_CONTRACT is still 994 lines with only a section hint. Serves a cold reader.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:67",
+        "protocol/LOOP_CONTRACT.md"
+      ],
+      "v1": {
+        "layout-readme": true,
+        "reading-order": true
+      }
+    }
+  ]
+}

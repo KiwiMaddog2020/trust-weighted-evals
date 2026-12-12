@@ -1,0 +1,58 @@
+{
+  "snap": "review-2",
+  "area": "showcase",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md",
+  "rows": [
+    {
+      "id": "showcase.first-impression",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 5. The first screen now has the hook (README.md:3), a dated status with the checked counts (README.md:5), a three-command quick start (README.md:7-17) and, just below, a runnable example with its output (README.md:19-46). The defect story's numbers still live only on the page. Serves the showcase bar: the idea and the code both show themselves.",
+      "next": "Hold; story records tracked under writeup-checkable.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:3",
+        "README.md:5",
+        "README.md:19"
+      ],
+      "v1": {
+        "hook": true,
+        "example": true,
+        "numbers": true
+      }
+    },
+    {
+      "id": "showcase.try-it",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. README.md:19-46 gives a copy-paste adjudicator example and its real output, run at HEAD from the repo root, then says in plain words what each verdict means. Serves a reader who wants to see it work.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:19",
+        "README.md:46",
+        "adjudicator/trio_adjudicate.py"
+      ],
+      "v1": {
+        "example": true,
+        "output-shown": true
+      }
+    },
+    {
+      "id": "showcase.status",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 2. README.md:5 gives the publish month and the date the checks last passed. It does not say whether changes are expected. Serves a reader deciding whether the repo is alive.",
+      "next": "Owner may add a maintenance intent line.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:5"
+      ],
+      "v1": {
+        "status-line": true
+      }
+    }
+  ]
+}
