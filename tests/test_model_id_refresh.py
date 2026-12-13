@@ -62,14 +62,23 @@ def test_only_top_model_holds_the_seat_under_full_ids() -> None:
         assert adj.is_adjudicator(model_id, W) is False, model_id
 
 
-def test_fable_is_not_granted_the_seat_by_alias() -> None:
-    # No declared decision grants Fable the seat; an alias must not either.
+def test_fable_holds_the_seat_by_owner_decision() -> None:
+    # Owner decision 2026-12-13: Fable is a top Claude model and holds the seat.
     for model_id in ("fable", "Fable 5.2", "claude-fable-5-2"):
-        assert adj.is_adjudicator(model_id, W) is False, model_id
+        assert adj.is_adjudicator(model_id, W) is True, model_id
+
+
+def test_sensitive_finding_from_fable_acts() -> None:
+    out = adj.adjudicate(
+        [{"engine": "claude-fable-5-2", "confidence": 0.99, "claim": "auth bypass"}],
+        weights=W,
+        sensitive=True,
+    )
+    assert out[0]["verdict"] == adj.ACT
 
 
 def test_sensitive_finding_from_subtop_full_id_escalates() -> None:
-    for model_id in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-fable-5-2"):
+    for model_id in ("claude-haiku-5-5", "claude-sonnet-5-5"):
         out = adj.adjudicate(
             [{"engine": model_id, "confidence": 0.99, "claim": "auth bypass"}],
             weights=W,

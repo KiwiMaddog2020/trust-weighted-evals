@@ -82,10 +82,10 @@ _DEFAULT_SENSITIVE_MIN = 8.5
 # sensitive findings as "the adjudicator raised it").
 _DEFAULT_ADJUDICATOR = "claude"
 _DEFAULT_SENSITIVE_AUTHORS: tuple[str, ...] = ("claude", "codex")
-# Fable (claude-fable-5-2) is also kept out of the seat: no declared decision
-# grants it, and a new model must never inherit authority through an alias.
-# Granting it is an owner edit here, with its tests, not a side effect.
-_SUBTOP_MODELS: tuple[str, ...] = ("haiku", "sonnet", "fable")
+# Fable (claude-fable-5-2) holds the seat alongside Opus: an explicit owner
+# decision (2026-12-13), made here with its tests, not inherited through an
+# alias. Haiku and Sonnet stay sub-top and never hold it.
+_SUBTOP_MODELS: tuple[str, ...] = ("haiku", "sonnet")
 # Vendor prefixes on full model ids ("claude-opus-5-5"), dropped before the
 # sub-top check so "claudehaiku55" cannot slip past startswith("haiku").
 _VENDOR_PREFIXES: tuple[str, ...] = ("claude", "anthropic")
