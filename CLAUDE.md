@@ -9,7 +9,7 @@ in docs/. An extract of one operator's system, not enterprise infrastructure.
 ## Build, test, run
 
 - `bash bin/check.sh` runs everything (set `PYTHON=/path/to/python` if needed).
-- `python3 -m pytest tests -q` expects 94 passed.
+- `python3 -m pytest tests -q` expects 102 passed.
 - `bash hooks/test-pre-commit.sh` expects "27 passed, 0 failed".
 
 ## Layout

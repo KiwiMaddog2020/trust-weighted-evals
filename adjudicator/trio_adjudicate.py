@@ -56,6 +56,7 @@ _FAMILY_ALIASES: dict[str, str] = {
     "opus48": "claude",
     "sonnet": "claude",
     "haiku": "claude",
+    "fable": "claude",
     # GPT / Codex family.
     "codex": "codex",
     "codexcli": "codex",
@@ -81,7 +82,13 @@ _DEFAULT_SENSITIVE_MIN = 8.5
 # sensitive findings as "the adjudicator raised it").
 _DEFAULT_ADJUDICATOR = "claude"
 _DEFAULT_SENSITIVE_AUTHORS: tuple[str, ...] = ("claude", "codex")
-_SUBTOP_MODELS: tuple[str, ...] = ("haiku", "sonnet")
+# Fable (claude-fable-5-2) is also kept out of the seat: no declared decision
+# grants it, and a new model must never inherit authority through an alias.
+# Granting it is an owner edit here, with its tests, not a side effect.
+_SUBTOP_MODELS: tuple[str, ...] = ("haiku", "sonnet", "fable")
+# Vendor prefixes on full model ids ("claude-opus-5-5"), dropped before the
+# sub-top check so "claudehaiku55" cannot slip past startswith("haiku").
+_VENDOR_PREFIXES: tuple[str, ...] = ("claude", "anthropic")
 # Default "act directly" force bar on non-sensitive diffs. 6.0 means a single
 # trusted-engine finding acts at conf ~0.67 (claude) / ~0.71 (codex) / 0.75
 # (gemini); a low-confidence lone flag falls below it and is dismissed.
@@ -90,12 +97,30 @@ _DEFAULT_ACT_THRESHOLD = 6.0
 _POLICY_PATH = Path(__file__).resolve().parent / "trio_policy.json"
 
 
+def _model_key(value: Any) -> str:
+    """Lowercase, strip non-alphanumerics, and drop a leading vendor prefix,
+    so "claude-haiku-5-5" and "Haiku 5.5" share the key "haiku55"."""
+    key = re.sub(r"[^a-z0-9]", "", str(value).lower())
+    for prefix in _VENDOR_PREFIXES:
+        rest = key[len(prefix):]
+        if key.startswith(prefix) and rest and rest.rstrip("0123456789") in _FAMILY_ALIASES:
+            return rest
+    return key
+
+
 def _canonical_family(value: Any) -> str:
-    """Normalize an engine label to its trust family, or "" if unknown."""
+    """Normalize an engine label to its trust family, or "" if unknown.
+
+    Exact alias first; otherwise a trailing version number is ignored, so a
+    new release ("Opus 5.5", "claude-opus-5-5", "gpt-6") keeps its family
+    instead of silently falling to weight 0 (model-id refresh, 2026-12).
+    """
     if not isinstance(value, str):
         return ""
-    key = re.sub(r"[^a-z0-9]", "", value.lower())
-    return _FAMILY_ALIASES.get(key, "")
+    key = _model_key(value)
+    if key in _FAMILY_ALIASES:
+        return _FAMILY_ALIASES[key]
+    return _FAMILY_ALIASES.get(key.rstrip("0123456789"), "")
 
 
 def _weight_value(raw: Any) -> float | None:
@@ -308,7 +333,7 @@ def is_adjudicator(engine: Any, weights: dict[str, float], *, adjudicator: str |
         return False
     if fam != (adjudicator or _DEFAULT_ADJUDICATOR):
         return False
-    key = re.sub(r"[^a-z0-9]", "", str(engine).lower())
+    key = _model_key(engine)
     return not any(key.startswith(m) for m in _SUBTOP_MODELS)
 
 
