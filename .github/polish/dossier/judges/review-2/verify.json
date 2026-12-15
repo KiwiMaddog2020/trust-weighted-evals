@@ -1,0 +1,93 @@
+{
+  "snap": "review-2",
+  "area": "verify",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md",
+  "rows": [
+    {
+      "id": "verify.test-suite",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 5. python3 -m pytest tests -q: 94 passed in 2.1 s at BASE (30 + 27 + 25 + 12, matching README.md:50-60; expected counts now also in README.md:17). Regressions pin named bugs: inf scores (tests/test_peer_audit_pipeline.py:519), absent rater (:275), family-locked seat (tests/test_trio_adjudicate.py:47). The protocol oracle is mostly text assertions (tests/test_forge_skill.py:120-584). Serves the prove-it-wrong goal directly.",
+      "next": "Hold; state expected counts in README (see readme-first).",
+      "confidence": "high",
+      "evidence": [
+        "tests/test_peer_audit_pipeline.py:519",
+        "tests/test_trio_adjudicate.py:47",
+        "tests/test_forge_skill.py:120"
+      ],
+      "v1": {
+        "all-pass": true,
+        "counts-documented": true,
+        "regression-pins": true
+      }
+    },
+    {
+      "id": "verify.privacy-hook",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 4. hooks/pre-commit states coverage and limits (:9-19) and reports a match number and category, never the value; harness 27 passed, 0 failed at HEAD. README.md:64 now gives the activation command and points at the limits. The allowlist is still line-global (documented at :22-29). Serves the checkable-tool goal; a reader can now turn it on.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "hooks/pre-commit:9",
+        "README.md:64",
+        "hooks/test-pre-commit.sh"
+      ],
+      "v1": {
+        "harness-passes": true,
+        "limits-documented": true,
+        "activation-readme": true
+      }
+    },
+    {
+      "id": "verify.lint",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 2. ruff E4/E7/E9/F is clean at HEAD (F541 fixed at pipeline/bin/generate_converged_report.py:132). ruff 0.16.9 defaults still report 19 (9 PLW1510, 2 PLR0124 that are intentional NaN checks at adjudicator/trio_adjudicate.py:119, 2 I001, others). No lint config in the repo. Partly serves: the classic set is clean, the broader default is not agreed.",
+      "next": "Agree a rule set with the owner and add a config (config).",
+      "confidence": "high",
+      "evidence": [
+        "pipeline/bin/generate_converged_report.py:132",
+        "adjudicator/trio_adjudicate.py:119"
+      ],
+      "v1": {
+        "f-set-clean": true,
+        "config": false
+      }
+    },
+    {
+      "id": "verify.local-check",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 3. bin/check.sh runs pytest then the hook harness with a PYTHON override (bin/check.sh:5-7); about 4 s. No CI by house rule (CLAUDE.md:28). Serves the no-CI rule well.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "bin/check.sh:5",
+        "CLAUDE.md:28"
+      ],
+      "v1": {
+        "one-command": true,
+        "documented": true
+      }
+    },
+    {
+      "id": "verify.reproducibility",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 3. README.md:9 names Python 3 with pytest, bash and git, the tested versions (Python 3.13, pytest 9.1, Linux) and the optional jsonschema; README.md:17 gives the expected counts. Only one platform and version were tested. Serves a reader on another machine.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:9",
+        "README.md:17"
+      ],
+      "v1": {
+        "requirements-stated": true,
+        "expected-output": true
+      }
+    }
+  ]
+}

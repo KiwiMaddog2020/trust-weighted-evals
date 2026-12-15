@@ -1,0 +1,45 @@
+{
+  "snap": "review-2",
+  "area": "protocol",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md",
+  "rows": [
+    {
+      "id": "protocol.protocol-spec",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 4. protocol/LOOP_CONTRACT.md:405 now matches the family-locked predicate in adjudicator/trio_adjudicate.py:295; the 30-test oracle still passes. 90 em dashes in SKILL.md and 22 in LOOP_CONTRACT.md remain against CLAUDE.md:29; both docs are dense for a cold reader. Serves the protocol goal; house style still drifts.",
+      "next": "Em-dash pass with the oracle run after each file (house-style).",
+      "confidence": "high",
+      "evidence": [
+        "protocol/LOOP_CONTRACT.md:405",
+        "protocol/SKILL.md:10",
+        "CLAUDE.md:29",
+        "tests/test_forge_skill.py"
+      ],
+      "v1": {
+        "matches-code": true,
+        "extract-note": true,
+        "house-style": false
+      }
+    },
+    {
+      "id": "protocol.templates",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 2. pipeline/templates prompts anchor the bar before scoring (pipeline/templates/CODEX_PROMPT_code.md:20); the state schema is validated by tests (tests/test_peer_audit_pipeline.py:475). Em dashes: 13 in CODEX_PROMPT_code.md, 12 in CODEX_PROMPT_plan.md. Serves the pipeline.",
+      "next": "House-style pass with tests (house-style).",
+      "confidence": "high",
+      "evidence": [
+        "pipeline/templates/CODEX_PROMPT_code.md:20",
+        "pipeline/templates/state_schema.json",
+        "tests/test_peer_audit_pipeline.py:475"
+      ],
+      "v1": {
+        "schema-tested": true,
+        "house-style": false
+      }
+    }
+  ]
+}

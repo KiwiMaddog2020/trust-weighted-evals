@@ -1,0 +1,225 @@
+{
+  "game": "trust-weighted-evals",
+  "title": "Trust Weighted Evals",
+  "eyebrow": "Polish dossier",
+  "areas": [
+    {
+      "id": "docs",
+      "name": "Documentation",
+      "weight": 16,
+      "why": "A stranger has to understand what ships and how to check it in two minutes.",
+      "rows": [
+        {
+          "id": "readme-first",
+          "name": "README first screen",
+          "weight": 5,
+          "planned": "What it is, why, quick start with requirements and expected counts, layout, status and license, all on the first screen."
+        },
+        {
+          "id": "claims-match",
+          "name": "Claims match code and data",
+          "weight": 5,
+          "planned": "Every number and mechanism claimed in README, protocol and page is true of the shipped files, or says where it lives."
+        },
+        {
+          "id": "scope-honesty",
+          "name": "What ships and what does not",
+          "weight": 4,
+          "planned": "README says which principles are enforced by shipped code and which by source-system code, and explains the cited specs."
+        },
+        {
+          "id": "docs-index",
+          "name": "Reading order and layout",
+          "weight": 2,
+          "planned": "A short layout and suggested reading order in README."
+        }
+      ]
+    },
+    {
+      "id": "writeup",
+      "name": "Published write-up",
+      "weight": 14,
+      "why": "The live page is what most readers see; the repo backs it.",
+      "rows": [
+        {
+          "id": "writeup-argument",
+          "name": "Argument and clarity",
+          "weight": 5,
+          "planned": "Every principle maps to shipped code or a named spec, and every story number has a source."
+        },
+        {
+          "id": "writeup-checkable",
+          "name": "Checkable numbers",
+          "weight": 4,
+          "planned": "Every number either matches the repo or is marked as from the private records."
+        },
+        {
+          "id": "page-build",
+          "name": "Page build and markup",
+          "weight": 3,
+          "planned": "Page renders and shares cleanly, hub dependency documented."
+        },
+        {
+          "id": "page-links",
+          "name": "Page links",
+          "weight": 2,
+          "planned": "Every link on the page checked live."
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Adjudicator and weights",
+      "weight": 16,
+      "why": "The code the write-up is about.",
+      "rows": [
+        {
+          "id": "adjudicator",
+          "name": "Trust-weighted adjudicator",
+          "weight": 5,
+          "planned": "Pure, locked, tested, and its comments point only at shipped files or say they do not ship."
+        },
+        {
+          "id": "weight-applier",
+          "name": "Weight applier",
+          "weight": 4,
+          "planned": "Refusals tested, changelog lands outside the published folder, held item closed."
+        },
+        {
+          "id": "policy-config",
+          "name": "Policy config",
+          "weight": 3,
+          "planned": "Declared authority, domain tables, and every reference explained for the extract."
+        },
+        {
+          "id": "pipeline",
+          "name": "N-rater pipeline",
+          "weight": 4,
+          "planned": "Fail-closed, tested, lint clean on the classic rule set."
+        }
+      ]
+    },
+    {
+      "id": "protocol",
+      "name": "Protocol docs",
+      "weight": 6,
+      "why": "The spec agents follow; the README calls it part of the product.",
+      "rows": [
+        {
+          "id": "protocol-spec",
+          "name": "SKILL and LOOP_CONTRACT",
+          "weight": 4,
+          "planned": "Spec matches the code and the house style."
+        },
+        {
+          "id": "templates",
+          "name": "Prompt templates and schema",
+          "weight": 2,
+          "planned": "Schema tested, house style kept."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "Tests and checks",
+      "weight": 17,
+      "why": "The repo asks readers to run it; the checks are the proof.",
+      "rows": [
+        {
+          "id": "test-suite",
+          "name": "Test suite",
+          "weight": 5,
+          "planned": "Fast, green, every published count matches, every named bug pinned."
+        },
+        {
+          "id": "privacy-hook",
+          "name": "Privacy hook and harness",
+          "weight": 4,
+          "planned": "Harness green, limits stated, activation in README."
+        },
+        {
+          "id": "lint",
+          "name": "Lint",
+          "weight": 2,
+          "planned": "Clean on a stated rule set, with a config."
+        },
+        {
+          "id": "local-check",
+          "name": "Local check script",
+          "weight": 3,
+          "planned": "One command, documented, fast."
+        },
+        {
+          "id": "reproducibility",
+          "name": "Requirements and expected output",
+          "weight": 3,
+          "planned": "Tested versions and expected counts stated."
+        }
+      ]
+    },
+    {
+      "id": "hygiene",
+      "name": "Repo hygiene and safety",
+      "weight": 13,
+      "why": "A public repo has to be clean, safe and clearly licensed.",
+      "rows": [
+        {
+          "id": "privacy-public",
+          "name": "Privacy in a public repo",
+          "weight": 4,
+          "planned": "Only deliberate, owner-approved personal data."
+        },
+        {
+          "id": "security",
+          "name": "Security",
+          "weight": 3,
+          "planned": "No open security items."
+        },
+        {
+          "id": "tree-hygiene",
+          "name": "Tree hygiene",
+          "weight": 2,
+          "planned": "No stray files, caches ignored."
+        },
+        {
+          "id": "license-meta",
+          "name": "License visibility",
+          "weight": 2,
+          "planned": "License named in README."
+        },
+        {
+          "id": "house-rules",
+          "name": "House rules kept",
+          "weight": 2,
+          "planned": "Every user-facing file follows the house rules."
+        }
+      ]
+    },
+    {
+      "id": "showcase",
+      "name": "Showcase readiness",
+      "weight": 11,
+      "why": "A hiring reviewer opens this cold from the portfolio.",
+      "rows": [
+        {
+          "id": "first-impression",
+          "name": "Two-minute impression",
+          "weight": 5,
+          "planned": "Idea, a runnable example, the checked numbers and status, on the first screen."
+        },
+        {
+          "id": "try-it",
+          "name": "Runnable example",
+          "weight": 4,
+          "planned": "A copy-paste example with its real output."
+        },
+        {
+          "id": "status",
+          "name": "Status line",
+          "weight": 2,
+          "planned": "One line on status."
+        }
+      ]
+    }
+  ]
+}

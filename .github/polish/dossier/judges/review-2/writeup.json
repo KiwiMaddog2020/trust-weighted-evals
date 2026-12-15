@@ -1,0 +1,79 @@
+{
+  "snap": "review-2",
+  "area": "writeup",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md",
+  "rows": [
+    {
+      "id": "writeup.writeup-argument",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. docs/index.md states five principles, each tied to a mechanism; a primer for forwarded readers (docs/index.md:12); the self-review story with a table that sums 4+10+6+1=21 (docs/index.md:161-167); one design rule called out (docs/index.md:190). Weak point: the defect story rests on records that are not in this repo. Serves the goal directly: a non-specialist can follow it and a specialist can check most of it.",
+      "next": "Hold; story sources are tracked under writeup-checkable.",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:12",
+        "docs/index.md:161",
+        "docs/index.md:190"
+      ],
+      "v1": {
+        "principles-mapped": true,
+        "plain-language": true,
+        "table-sums": true
+      }
+    },
+    {
+      "id": "writeup.writeup-checkable",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 4. The inventory at docs/index.md:211-224 matches the repo (510 lines, 27, 12, 30, 27). The 21-defect tally (docs/index.md:167) and the private-system line counts (docs/index.md:222) cannot be checked from this repo and are not marked as author-reported. The 27-case link at docs/index.md:220 points at the repo root, not hooks/. Serves checkability for code facts; the story numbers rely on trust.",
+      "next": "Owner decision on marking or publishing the run records (unverifiable-marked); point the hook link at hooks/ (link-target).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:211",
+        "docs/index.md:167",
+        "docs/index.md:222"
+      ],
+      "v1": {
+        "numbers-match": true,
+        "unverifiable-marked": false,
+        "link-target": false
+      }
+    },
+    {
+      "id": "writeup.page-build",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 3. docs/_layouts/default.html has a skip link (:50), theme set before first paint (:38), OG and Twitter meta with image size (:12-29), JSON-LD (:42-47) and a canonical link (:11). CSS, JS and fonts come from the hub site in another repo (:39-40), so this repo alone does not render. Read time says 8 min for about 2,360 words (docs/index.md:10). Serves sharing well; depends on another repo for its look.",
+      "next": "Verify the hub assets load on the live page (hub-assets-verified).",
+      "confidence": "medium",
+      "evidence": [
+        "docs/_layouts/default.html:11",
+        "docs/_layouts/default.html:38",
+        "docs/_layouts/default.html:50",
+        "docs/index.md:10"
+      ],
+      "v1": {
+        "meta-complete": true,
+        "a11y-basics": true,
+        "hub-assets-verified": false
+      }
+    },
+    {
+      "id": "writeup.page-links",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 2. Links to the repo and GitHub profile (docs/_layouts/default.html:55-56) and to the hub root (docs/_layouts/default.html:60 and :66, docs/index.md:233). The live site could not be loaded from this session and the hub repo was not readable, so no link was checked live. Serves navigation; unchecked.",
+      "next": "Check links from a machine that can reach the site (links-checked).",
+      "confidence": "low",
+      "evidence": [
+        "docs/_layouts/default.html:55",
+        "docs/index.md:233"
+      ],
+      "v1": {
+        "links-checked": false
+      }
+    }
+  ]
+}

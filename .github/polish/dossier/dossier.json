@@ -1,0 +1,2003 @@
+{
+ "schema": 3,
+ "game": "trust-weighted-evals",
+ "title": "Trust Weighted Evals",
+ "eyebrow": "Polish dossier",
+ "updated": "2026-12-12T05:33Z",
+ "boards": [],
+ "review": {
+  "snapshots": [
+   {
+    "id": "review-1",
+    "date": "2026-12-12",
+    "label": "Polish round 0",
+    "sha": "c7e5a298665deab09cefa7a0747b150c412896be",
+    "judges": "Polish rater",
+    "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+   },
+   {
+    "id": "review-2",
+    "date": "2026-12-12",
+    "label": "Polish round 1",
+    "sha": "baa7363b9b785b3a3fc69a9f1d01a241b0efddf2",
+    "judges": "Polish rater",
+    "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+   }
+  ],
+  "weights": {
+   "pillars": {
+    "docs": 16,
+    "writeup": 14,
+    "core": 16,
+    "protocol": 6,
+    "verify": 17,
+    "hygiene": 13,
+    "showcase": 11
+   },
+   "cats": {
+    "docs.readme-first": 5,
+    "docs.claims-match": 5,
+    "docs.scope-honesty": 4,
+    "docs.docs-index": 2,
+    "writeup.writeup-argument": 5,
+    "writeup.writeup-checkable": 4,
+    "writeup.page-build": 3,
+    "writeup.page-links": 2,
+    "core.adjudicator": 5,
+    "core.weight-applier": 4,
+    "core.policy-config": 3,
+    "core.pipeline": 4,
+    "protocol.protocol-spec": 4,
+    "protocol.templates": 2,
+    "verify.test-suite": 5,
+    "verify.privacy-hook": 4,
+    "verify.lint": 2,
+    "verify.local-check": 3,
+    "verify.reproducibility": 3,
+    "hygiene.privacy-public": 4,
+    "hygiene.security": 3,
+    "hygiene.tree-hygiene": 2,
+    "hygiene.license-meta": 2,
+    "hygiene.house-rules": 2,
+    "showcase.first-impression": 5,
+    "showcase.try-it": 4,
+    "showcase.status": 2
+   },
+   "why": {
+    "docs": "A stranger has to understand what ships and how to check it in two minutes.",
+    "writeup": "The live page is what most readers see; the repo backs it.",
+    "core": "The code the write-up is about.",
+    "protocol": "The spec agents follow; the README calls it part of the product.",
+    "verify": "The repo asks readers to run it; the checks are the proof.",
+    "hygiene": "A public repo has to be clean, safe and clearly licensed.",
+    "showcase": "A hiring reviewer opens this cold from the portfolio."
+   }
+  },
+  "pillars": [
+   {
+    "id": "docs",
+    "name": "Documentation",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "docs.readme-first",
+      "name": "README first screen",
+      "planned": "What it is, why, quick start with requirements and expected counts, layout, status and license, all on the first screen.",
+      "events": [
+       {
+        "id": "r0005",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 68,
+        "vision": 25,
+        "why": "Polish craft 7.0, fit 6.5, weight 5. README.md:3 says what and why in one paragraph; components list a run command each (README.md:7-20); one check command (README.md:39). No requirements, no expected output (the 94 and 27 counts live only in CLAUDE.md:13-14), no layout map, no status or license line. Serves the companion goal partly: a reader can run checks but is not told what a pass looks like.",
+        "next": "Add a quick start with expected counts, a layout map, status and license lines (quick-start, layout, status-license).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:3",
+         "README.md:39",
+         "CLAUDE.md:13"
+        ],
+        "v1": {
+         "what-why": true,
+         "quick-start": false,
+         "layout": false,
+         "status-license": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0032",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. README.md:5 adds a dated status line; README.md:7-17 a quick start with tested versions and the expected 94 and 27 counts; README.md:67-78 a layout table; README.md:102 a license line. The intro paragraph (README.md:3) is still one long sentence chain. Serves the companion goal: a reader can now run the checks and tell a good run.",
+        "next": "Hold; a shorter intro sentence is a Round 2 owner choice.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:5",
+         "README.md:9",
+         "README.md:17",
+         "README.md:67",
+         "README.md:102"
+        ],
+        "v1": {
+         "what-why": true,
+         "quick-start": true,
+         "layout": true,
+         "status-license": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "what-why",
+         "text": "First paragraph says what it is and why"
+        },
+        {
+         "id": "quick-start",
+         "text": "Quick start: requirements, one command, expected pass counts"
+        },
+        {
+         "id": "layout",
+         "text": "Layout map of the folders"
+        },
+        {
+         "id": "status-license",
+         "text": "Status and license lines"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.claims-match",
+      "name": "Claims match code and data",
+      "planned": "Every number and mechanism claimed in README, protocol and page is true of the shipped files, or says where it lives.",
+      "events": [
+       {
+        "id": "r0006",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 65,
+        "vision": 25,
+        "why": "Polish craft 6.5, fit 6.5, weight 5. Every count checks: adjudicator 513 lines vs roughly 510 (README.md:7), tests 25/12/27/30 = 94, hook harness 27; weights 9/8.5/8 and the UI inversion match adjudicator/trio_policy.json:8-12 and :57-59. Four overstatements: README.md:7 says both readers clamp but only the Python reader ships; README.md:34 says everything else runs verbatim while adjudicator/trio_weight_apply.py:4 carries an extract note (paths adapted, --auto stubbed); protocol/LOOP_CONTRACT.md:405 still gives the old weight-derived is_adjudicator that adjudicator/trio_adjudicate.py:295 replaced; docs/index.md:219 says the hook fires before code is saved and blocks secrets and personal data, while hooks/pre-commit:9 lists what it does not catch. Mostly serves the checkability goal; the four lines above each claim a little more than the repo shows.",
+        "next": "Reword README.md:7 and :34, fix LOOP_CONTRACT.md:405, make one minimal page wording fix (readme-wording, protocol-stale, page-wording).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:7",
+         "README.md:34",
+         "adjudicator/trio_weight_apply.py:4",
+         "protocol/LOOP_CONTRACT.md:405",
+         "adjudicator/trio_adjudicate.py:295",
+         "docs/index.md:219",
+         "hooks/pre-commit:9"
+        ],
+        "v1": {
+         "counts-match": true,
+         "readme-wording": false,
+         "protocol-stale": false,
+         "page-wording": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0033",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. All four overstatements fixed at HEAD: README.md:50 now says the policy reader clamps and the shell reader is not shipped; README.md:94 names the weight applier's adaptations instead of verbatim; protocol/LOOP_CONTRACT.md:405 now describes the declared, family-locked adjudicator that adjudicator/trio_adjudicate.py:295 implements; docs/index.md:220 says the hook blocks common secret and personal-data patterns before a commit, matching hooks/pre-commit:9. Counts re-checked: 513 lines, 25/12/27/30 = 94 tests, 27 hook cases. The page's story numbers still rest on records not in the repo (tracked under writeup-checkable). Serves checkability: every shipped mechanism claim now matches the code.",
+        "next": "Hold; the remaining unverifiable numbers are tracked under writeup-checkable.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:50",
+         "README.md:94",
+         "protocol/LOOP_CONTRACT.md:405",
+         "adjudicator/trio_adjudicate.py:295",
+         "docs/index.md:220",
+         "hooks/pre-commit:9"
+        ],
+        "v1": {
+         "counts-match": true,
+         "readme-wording": true,
+         "protocol-stale": true,
+         "page-wording": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "counts-match",
+         "text": "Every count in README and page matches the repo"
+        },
+        {
+         "id": "readme-wording",
+         "text": "README clamp and verbatim lines match the shipped code"
+        },
+        {
+         "id": "protocol-stale",
+         "text": "LOOP_CONTRACT is_adjudicator matches the code"
+        },
+        {
+         "id": "page-wording",
+         "text": "Page hook sentence matches the hook's stated coverage"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.scope-honesty",
+      "name": "What ships and what does not",
+      "planned": "README says which principles are enforced by shipped code and which by source-system code, and explains the cited specs.",
+      "events": [
+       {
+        "id": "r0007",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 0,
+        "why": "Polish craft 7.0, fit 7.0, weight 4. README.md:30-34 names the dispatch tooling that does not ship; protocol/SKILL.md:10 and protocol/LOOP_CONTRACT.md:20 carry extract notes. Not named: the doer-not-rater gate (goal.py gate, protocol/LOOP_CONTRACT.md:551) is described but not shipped, while README.md:24 lists the principle; code comments cite specs that do not ship (adjudicator/trio_adjudicate.py:12, adjudicator/trio_policy.json:2, adjudicator/weight_sources.json:2). Serves the honesty goal well for tooling, less for the gate and the cited specs.",
+        "next": "Extend What This Is Not with the gate and the cited specs (names-gate, names-specs).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:30",
+         "README.md:24",
+         "protocol/LOOP_CONTRACT.md:551",
+         "adjudicator/trio_adjudicate.py:12",
+         "adjudicator/trio_policy.json:2"
+        ],
+        "v1": {
+         "names-gate": false,
+         "names-specs": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0034",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. README.md:88 says which principles shipped code enforces and which the source system's gate enforces; README.md:92 names the gate (goal.py gate), the shell reader and the cited specs that do not ship. Code comments still point at those files (adjudicator/trio_adjudicate.py:12), now explained. Serves the honest-extract goal.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:88",
+         "README.md:92",
+         "adjudicator/trio_adjudicate.py:12"
+        ],
+        "v1": {
+         "names-gate": true,
+         "names-specs": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "names-gate",
+         "text": "README says the doer-not-rater gate is specified, not shipped"
+        },
+        {
+         "id": "names-specs",
+         "text": "README explains the spec files cited in code comments"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.docs-index",
+      "name": "Reading order and layout",
+      "planned": "A short layout and suggested reading order in README.",
+      "events": [
+       {
+        "id": "r0008",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 65,
+        "vision": 0,
+        "why": "Polish craft 6.5, fit 6.5, weight 2. The folder map exists only in CLAUDE.md:15-23, written for agents; README has no reading order between the write-up, the adjudicator and the 994-line LOOP_CONTRACT. Partly serves: a reviewer can find files but not where to start.",
+        "next": "Add a layout table with a suggested reading order (layout-readme, reading-order).",
+        "confidence": "high",
+        "evidence": [
+         "CLAUDE.md:15",
+         "protocol/LOOP_CONTRACT.md"
+        ],
+        "v1": {
+         "layout-readme": false,
+         "reading-order": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0035",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. README.md:67-78 gives a layout and reading-order table, from the write-up to the adjudicator, policy, applier, pipeline and contract. LOOP_CONTRACT is still 994 lines with only a section hint. Serves a cold reader.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:67",
+         "protocol/LOOP_CONTRACT.md"
+        ],
+        "v1": {
+         "layout-readme": true,
+         "reading-order": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "layout-readme",
+         "text": "Folder map in README"
+        },
+        {
+         "id": "reading-order",
+         "text": "Suggested reading order"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "writeup",
+    "name": "Published write-up",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "writeup.writeup-argument",
+      "name": "Argument and clarity",
+      "planned": "Every principle maps to shipped code or a named spec, and every story number has a source.",
+      "events": [
+       {
+        "id": "r0024",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. docs/index.md states five principles, each tied to a mechanism; a primer for forwarded readers (docs/index.md:12); the self-review story with a table that sums 4+10+6+1=21 (docs/index.md:161-167); one design rule called out (docs/index.md:190). Weak point: the defect story rests on records that are not in this repo. Serves the goal directly: a non-specialist can follow it and a specialist can check most of it.",
+        "next": "Hold; story sources are tracked under writeup-checkable.",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:12",
+         "docs/index.md:161",
+         "docs/index.md:190"
+        ],
+        "v1": {
+         "principles-mapped": true,
+         "plain-language": true,
+         "table-sums": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0051",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. docs/index.md states five principles, each tied to a mechanism; a primer for forwarded readers (docs/index.md:12); the self-review story with a table that sums 4+10+6+1=21 (docs/index.md:161-167); one design rule called out (docs/index.md:190). Weak point: the defect story rests on records that are not in this repo. Serves the goal directly: a non-specialist can follow it and a specialist can check most of it.",
+        "next": "Hold; story sources are tracked under writeup-checkable.",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:12",
+         "docs/index.md:161",
+         "docs/index.md:190"
+        ],
+        "v1": {
+         "principles-mapped": true,
+         "plain-language": true,
+         "table-sums": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "principles-mapped",
+         "text": "Each principle names its mechanism"
+        },
+        {
+         "id": "plain-language",
+         "text": "Readable by a non-specialist"
+        },
+        {
+         "id": "table-sums",
+         "text": "Defect table sums correctly"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "writeup.writeup-checkable",
+      "name": "Checkable numbers",
+      "planned": "Every number either matches the repo or is marked as from the private records.",
+      "events": [
+       {
+        "id": "r0025",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 33,
+        "why": "Polish craft 7.5, fit 7.5, weight 4. The inventory at docs/index.md:211-224 matches the repo (510 lines, 27, 12, 30, 27). The 21-defect tally (docs/index.md:167) and the private-system line counts (docs/index.md:222) cannot be checked from this repo and are not marked as author-reported. The 27-case link at docs/index.md:220 points at the repo root, not hooks/. Serves checkability for code facts; the story numbers rely on trust.",
+        "next": "Owner decision on marking or publishing the run records (unverifiable-marked); point the hook link at hooks/ (link-target).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:211",
+         "docs/index.md:167",
+         "docs/index.md:222"
+        ],
+        "v1": {
+         "numbers-match": true,
+         "unverifiable-marked": false,
+         "link-target": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0052",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 33,
+        "why": "Polish craft 7.5, fit 7.5, weight 4. The inventory at docs/index.md:211-224 matches the repo (510 lines, 27, 12, 30, 27). The 21-defect tally (docs/index.md:167) and the private-system line counts (docs/index.md:222) cannot be checked from this repo and are not marked as author-reported. The 27-case link at docs/index.md:220 points at the repo root, not hooks/. Serves checkability for code facts; the story numbers rely on trust.",
+        "next": "Owner decision on marking or publishing the run records (unverifiable-marked); point the hook link at hooks/ (link-target).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:211",
+         "docs/index.md:167",
+         "docs/index.md:222"
+        ],
+        "v1": {
+         "numbers-match": true,
+         "unverifiable-marked": false,
+         "link-target": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "numbers-match",
+         "text": "Inventory numbers match the repo"
+        },
+        {
+         "id": "unverifiable-marked",
+         "text": "Story and private-system numbers marked as author-reported"
+        },
+        {
+         "id": "link-target",
+         "text": "Hook-suite link points at hooks/"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "writeup.page-build",
+      "name": "Page build and markup",
+      "planned": "Page renders and shares cleanly, hub dependency documented.",
+      "events": [
+       {
+        "id": "r0026",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 67,
+        "why": "Polish craft 8.0, fit 8.0, weight 3. docs/_layouts/default.html has a skip link (:50), theme set before first paint (:38), OG and Twitter meta with image size (:12-29), JSON-LD (:42-47) and a canonical link (:11). CSS, JS and fonts come from the hub site in another repo (:39-40), so this repo alone does not render. Read time says 8 min for about 2,360 words (docs/index.md:10). Serves sharing well; depends on another repo for its look.",
+        "next": "Verify the hub assets load on the live page (hub-assets-verified).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/_layouts/default.html:11",
+         "docs/_layouts/default.html:38",
+         "docs/_layouts/default.html:50",
+         "docs/index.md:10"
+        ],
+        "v1": {
+         "meta-complete": true,
+         "a11y-basics": true,
+         "hub-assets-verified": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0053",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 67,
+        "why": "Polish craft 8.0, fit 8.0, weight 3. docs/_layouts/default.html has a skip link (:50), theme set before first paint (:38), OG and Twitter meta with image size (:12-29), JSON-LD (:42-47) and a canonical link (:11). CSS, JS and fonts come from the hub site in another repo (:39-40), so this repo alone does not render. Read time says 8 min for about 2,360 words (docs/index.md:10). Serves sharing well; depends on another repo for its look.",
+        "next": "Verify the hub assets load on the live page (hub-assets-verified).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/_layouts/default.html:11",
+         "docs/_layouts/default.html:38",
+         "docs/_layouts/default.html:50",
+         "docs/index.md:10"
+        ],
+        "v1": {
+         "meta-complete": true,
+         "a11y-basics": true,
+         "hub-assets-verified": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "meta-complete",
+         "text": "Share meta complete"
+        },
+        {
+         "id": "a11y-basics",
+         "text": "Skip link and lang set"
+        },
+        {
+         "id": "hub-assets-verified",
+         "text": "Hub assets verified live"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "writeup.page-links",
+      "name": "Page links",
+      "planned": "Every link on the page checked live.",
+      "events": [
+       {
+        "id": "r0027",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 0,
+        "why": "Polish craft 7.0, fit 7.5, weight 2. Links to the repo and GitHub profile (docs/_layouts/default.html:55-56) and to the hub root (docs/_layouts/default.html:60 and :66, docs/index.md:233). The live site could not be loaded from this session and the hub repo was not readable, so no link was checked live. Serves navigation; unchecked.",
+        "next": "Check links from a machine that can reach the site (links-checked).",
+        "confidence": "low",
+        "evidence": [
+         "docs/_layouts/default.html:55",
+         "docs/index.md:233"
+        ],
+        "v1": {
+         "links-checked": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0054",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 0,
+        "why": "Polish craft 7.0, fit 7.5, weight 2. Links to the repo and GitHub profile (docs/_layouts/default.html:55-56) and to the hub root (docs/_layouts/default.html:60 and :66, docs/index.md:233). The live site could not be loaded from this session and the hub repo was not readable, so no link was checked live. Serves navigation; unchecked.",
+        "next": "Check links from a machine that can reach the site (links-checked).",
+        "confidence": "low",
+        "evidence": [
+         "docs/_layouts/default.html:55",
+         "docs/index.md:233"
+        ],
+        "v1": {
+         "links-checked": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "links-checked",
+         "text": "Every link checked against the live site"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "core",
+    "name": "Adjudicator and weights",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "core.adjudicator",
+      "name": "Trust-weighted adjudicator",
+      "planned": "Pure, locked, tested, and its comments point only at shipped files or say they do not ship.",
+      "events": [
+       {
+        "id": "r0001",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 67,
+        "why": "Polish craft 8.5, fit 9.0, weight 5. adjudicator/trio_adjudicate.py keeps predicates pure with I/O only in load_policy (:1-35), locks the adjudicator to a declared family and excludes sub-top models (:295-312), clamps NaN confidences (:114-121), combines per-family bests by noisy-or (:315, :366-372). 25 tests including clamp order (tests/test_trio_adjudicate.py:224). Comments cite docs that do not ship (:12). Serves the objective exactly: disagreement escalates, authority is declared.",
+        "next": "Explain the cited specs in README rather than edit verbatim code (refs-shipped).",
+        "confidence": "high",
+        "evidence": [
+         "adjudicator/trio_adjudicate.py:295",
+         "adjudicator/trio_adjudicate.py:114",
+         "tests/test_trio_adjudicate.py:224"
+        ],
+        "v1": {
+         "pure": true,
+         "locked": true,
+         "refs-shipped": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0028",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 9.0, weight 5. adjudicator/trio_adjudicate.py keeps predicates pure with I/O only in load_policy (:1-35), locks the adjudicator to a declared family and excludes sub-top models (:295-312), clamps NaN confidences (:114-121), combines per-family bests by noisy-or (:315, :366-372). 25 tests including clamp order (tests/test_trio_adjudicate.py:224). Comments cite docs that do not ship (:12); README.md:92 now explains them. Serves the objective exactly: disagreement escalates, authority is declared; the README example shows it run (README.md:19-46).",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "adjudicator/trio_adjudicate.py:295",
+         "adjudicator/trio_adjudicate.py:114",
+         "tests/test_trio_adjudicate.py:224",
+         "README.md:92"
+        ],
+        "v1": {
+         "pure": true,
+         "locked": true,
+         "refs-shipped": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "pure",
+         "text": "Predicates are pure and weights passed in"
+        },
+        {
+         "id": "locked",
+         "text": "Adjudicator seat is declared, not derived"
+        },
+        {
+         "id": "refs-shipped",
+         "text": "Comment references explained for the extract"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "core.weight-applier",
+      "name": "Weight applier",
+      "planned": "Refusals tested, changelog lands outside the published folder, held item closed.",
+      "events": [
+       {
+        "id": "r0002",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 33,
+        "why": "Polish craft 8.0, fit 8.0, weight 4. adjudicator/trio_weight_apply.py lists its refusals (:20-29) and enforces them (MAX_DELTA 0.1 at :65, MIN_VERIFIED_MATCHES 15 at :67); --auto refuses in this extract (:308); dry run is the default; 12 tests. Its default changelog path is docs/WEIGHTS_CHANGELOG.md (:62), inside the Pages folder, so a real --confirm run would publish it. A security item is held for the owner. Serves the bounded-learning goal; the changelog default fights the publish boundary.",
+        "next": "Owner decision on the changelog path and the held item (changelog-path, held-item).",
+        "confidence": "high",
+        "evidence": [
+         "adjudicator/trio_weight_apply.py:20",
+         "adjudicator/trio_weight_apply.py:62",
+         "adjudicator/trio_weight_apply.py:308",
+         "tests/test_trio_weight_apply.py:120"
+        ],
+        "v1": {
+         "refusals-tested": true,
+         "changelog-path": false,
+         "held-item": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0029",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 33,
+        "why": "Polish craft 8.0, fit 8.0, weight 4. adjudicator/trio_weight_apply.py lists its refusals (:20-29) and enforces them (MAX_DELTA 0.1 at :65, MIN_VERIFIED_MATCHES 15 at :67); --auto refuses in this extract (:308); dry run is the default; 12 tests. Its default changelog path is docs/WEIGHTS_CHANGELOG.md (:62), inside the Pages folder, so a real --confirm run would publish it. A security item is held for the owner. Serves the bounded-learning goal; the changelog default fights the publish boundary.",
+        "next": "Owner decision on the changelog path and the held item (changelog-path, held-item).",
+        "confidence": "high",
+        "evidence": [
+         "adjudicator/trio_weight_apply.py:20",
+         "adjudicator/trio_weight_apply.py:62",
+         "adjudicator/trio_weight_apply.py:308",
+         "tests/test_trio_weight_apply.py:120"
+        ],
+        "v1": {
+         "refusals-tested": true,
+         "changelog-path": false,
+         "held-item": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "refusals-tested",
+         "text": "Every refusal has a test"
+        },
+        {
+         "id": "changelog-path",
+         "text": "Default changelog path is outside docs/"
+        },
+        {
+         "id": "held-item",
+         "text": "Security item held for the owner is closed"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "core.policy-config",
+      "name": "Policy config",
+      "planned": "Declared authority, domain tables, and every reference explained for the extract.",
+      "events": [
+       {
+        "id": "r0003",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 3. adjudicator/trio_policy.json declares the adjudicator and sensitive authors (:14-15) and per-domain tables (:44-68). Its _comment names bin/lib/trio_policy.sh and a docs spec, neither shipped (:2); the engines block names spawn scripts that do not ship (:24-41), covered in general by README.md:32. Serves trust-as-a-number well.",
+        "next": "Explain the missing references in README (refs-explained).",
+        "confidence": "high",
+        "evidence": [
+         "adjudicator/trio_policy.json:2",
+         "adjudicator/trio_policy.json:14",
+         "README.md:32"
+        ],
+        "v1": {
+         "authority-declared": true,
+         "refs-explained": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0030",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.5, weight 3. adjudicator/trio_policy.json declares the adjudicator and sensitive authors (:14-15) and per-domain tables (:44-68). Its comments still name the shell reader and a docs spec (:2) and spawn scripts (:24-41) that do not ship; README.md:92 now says so. Serves trust-as-a-number; references now explained for the extract.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "adjudicator/trio_policy.json:2",
+         "adjudicator/trio_policy.json:14",
+         "README.md:92"
+        ],
+        "v1": {
+         "authority-declared": true,
+         "refs-explained": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "authority-declared",
+         "text": "Authority is declared config"
+        },
+        {
+         "id": "refs-explained",
+         "text": "Missing references explained in README"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "core.pipeline",
+      "name": "N-rater pipeline",
+      "planned": "Fail-closed, tested, lint clean on the classic rule set.",
+      "events": [
+       {
+        "id": "r0004",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 4. pipeline/bin/update_state.py fails closed on a missing rater (tests/test_peer_audit_pipeline.py:275) and rejects inf (tests/test_peer_audit_pipeline.py:519); 27 subprocess tests. Lint: F541 at pipeline/bin/generate_converged_report.py:132; unsorted imports at :22 and pipeline/bin/parse_polish_output.py:29. Serves fail-closed convergence.",
+        "next": "Remove the stray f prefix (lint-clean).",
+        "confidence": "high",
+        "evidence": [
+         "pipeline/bin/update_state.py",
+         "tests/test_peer_audit_pipeline.py:519",
+         "pipeline/bin/generate_converged_report.py:132"
+        ],
+        "v1": {
+         "fail-closed": true,
+         "lint-clean": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0031",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.0, weight 4. pipeline/bin/update_state.py fails closed on a missing rater (tests/test_peer_audit_pipeline.py:275) and rejects inf (tests/test_peer_audit_pipeline.py:519); 27 subprocess tests pass. ruff E4/E7/E9/F is clean after the F541 fix at pipeline/bin/generate_converged_report.py:132; unsorted imports remain under ruff's broader defaults (:22). Serves fail-closed convergence.",
+        "next": "Hold; import order goes with the lint config (verify.lint).",
+        "confidence": "high",
+        "evidence": [
+         "pipeline/bin/update_state.py",
+         "tests/test_peer_audit_pipeline.py:519",
+         "pipeline/bin/generate_converged_report.py:132"
+        ],
+        "v1": {
+         "fail-closed": true,
+         "lint-clean": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "fail-closed",
+         "text": "Missing raters and bad scores fail closed"
+        },
+        {
+         "id": "lint-clean",
+         "text": "Clean on ruff E4/E7/E9/F"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "protocol",
+    "name": "Protocol docs",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "protocol.protocol-spec",
+      "name": "SKILL and LOOP_CONTRACT",
+      "planned": "Spec matches the code and the house style.",
+      "events": [
+       {
+        "id": "r0014",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 33,
+        "why": "Polish craft 7.0, fit 7.5, weight 4. protocol/SKILL.md (364 lines) and protocol/LOOP_CONTRACT.md (994 lines) carry extract notes (SKILL.md:10, LOOP_CONTRACT.md:20) and a 30-test oracle. protocol/LOOP_CONTRACT.md:405 still gives the weight-derived adjudicator predicate the code replaced. 90 em dashes in SKILL.md and 22 in LOOP_CONTRACT.md against the house rule (CLAUDE.md:29). Serves the protocol goal; one stale rule and house-style drift.",
+        "next": "Fix LOOP_CONTRACT.md:405 now (matches-code); em dashes need a text pass with the oracle run (house-style).",
+        "confidence": "high",
+        "evidence": [
+         "protocol/SKILL.md:10",
+         "protocol/LOOP_CONTRACT.md:405",
+         "CLAUDE.md:29",
+         "tests/test_forge_skill.py"
+        ],
+        "v1": {
+         "matches-code": false,
+         "extract-note": true,
+         "house-style": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0041",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 67,
+        "why": "Polish craft 7.5, fit 8.0, weight 4. protocol/LOOP_CONTRACT.md:405 now matches the family-locked predicate in adjudicator/trio_adjudicate.py:295; the 30-test oracle still passes. 90 em dashes in SKILL.md and 22 in LOOP_CONTRACT.md remain against CLAUDE.md:29; both docs are dense for a cold reader. Serves the protocol goal; house style still drifts.",
+        "next": "Em-dash pass with the oracle run after each file (house-style).",
+        "confidence": "high",
+        "evidence": [
+         "protocol/LOOP_CONTRACT.md:405",
+         "protocol/SKILL.md:10",
+         "CLAUDE.md:29",
+         "tests/test_forge_skill.py"
+        ],
+        "v1": {
+         "matches-code": true,
+         "extract-note": true,
+         "house-style": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "matches-code",
+         "text": "Spec matches shipped code"
+        },
+        {
+         "id": "extract-note",
+         "text": "Extract notes present"
+        },
+        {
+         "id": "house-style",
+         "text": "No em dashes"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "protocol.templates",
+      "name": "Prompt templates and schema",
+      "planned": "Schema tested, house style kept.",
+      "events": [
+       {
+        "id": "r0015",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 7.5, weight 2. pipeline/templates prompts anchor the bar before scoring (pipeline/templates/CODEX_PROMPT_code.md:20); the state schema is validated by tests (tests/test_peer_audit_pipeline.py:475). Em dashes: 13 in CODEX_PROMPT_code.md, 12 in CODEX_PROMPT_plan.md. Serves the pipeline.",
+        "next": "House-style pass with tests (house-style).",
+        "confidence": "high",
+        "evidence": [
+         "pipeline/templates/CODEX_PROMPT_code.md:20",
+         "pipeline/templates/state_schema.json",
+         "tests/test_peer_audit_pipeline.py:475"
+        ],
+        "v1": {
+         "schema-tested": true,
+         "house-style": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0042",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 7.5, weight 2. pipeline/templates prompts anchor the bar before scoring (pipeline/templates/CODEX_PROMPT_code.md:20); the state schema is validated by tests (tests/test_peer_audit_pipeline.py:475). Em dashes: 13 in CODEX_PROMPT_code.md, 12 in CODEX_PROMPT_plan.md. Serves the pipeline.",
+        "next": "House-style pass with tests (house-style).",
+        "confidence": "high",
+        "evidence": [
+         "pipeline/templates/CODEX_PROMPT_code.md:20",
+         "pipeline/templates/state_schema.json",
+         "tests/test_peer_audit_pipeline.py:475"
+        ],
+        "v1": {
+         "schema-tested": true,
+         "house-style": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "schema-tested",
+         "text": "Schema validated by tests"
+        },
+        {
+         "id": "house-style",
+         "text": "No em dashes"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "verify",
+    "name": "Tests and checks",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "verify.test-suite",
+      "name": "Test suite",
+      "planned": "Fast, green, every published count matches, every named bug pinned.",
+      "events": [
+       {
+        "id": "r0019",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 9.0, weight 5. python3 -m pytest tests -q: 94 passed in 2.1 s at BASE (30 + 27 + 25 + 12, matching README.md:7-17). Regressions pin named bugs: inf scores (tests/test_peer_audit_pipeline.py:519), absent rater (:275), family-locked seat (tests/test_trio_adjudicate.py:47). The protocol oracle is mostly text assertions (tests/test_forge_skill.py:120-584). Serves the prove-it-wrong goal directly.",
+        "next": "Hold; state expected counts in README (see readme-first).",
+        "confidence": "high",
+        "evidence": [
+         "tests/test_peer_audit_pipeline.py:519",
+         "tests/test_trio_adjudicate.py:47",
+         "tests/test_forge_skill.py:120"
+        ],
+        "v1": {
+         "all-pass": true,
+         "counts-documented": true,
+         "regression-pins": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0046",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 9.0, weight 5. python3 -m pytest tests -q: 94 passed in 2.1 s at BASE (30 + 27 + 25 + 12, matching README.md:50-60; expected counts now also in README.md:17). Regressions pin named bugs: inf scores (tests/test_peer_audit_pipeline.py:519), absent rater (:275), family-locked seat (tests/test_trio_adjudicate.py:47). The protocol oracle is mostly text assertions (tests/test_forge_skill.py:120-584). Serves the prove-it-wrong goal directly.",
+        "next": "Hold; state expected counts in README (see readme-first).",
+        "confidence": "high",
+        "evidence": [
+         "tests/test_peer_audit_pipeline.py:519",
+         "tests/test_trio_adjudicate.py:47",
+         "tests/test_forge_skill.py:120"
+        ],
+        "v1": {
+         "all-pass": true,
+         "counts-documented": true,
+         "regression-pins": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "all-pass",
+         "text": "All tests pass"
+        },
+        {
+         "id": "counts-documented",
+         "text": "Per-file counts documented"
+        },
+        {
+         "id": "regression-pins",
+         "text": "Named bugs have regression tests"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "verify.privacy-hook",
+      "name": "Privacy hook and harness",
+      "planned": "Harness green, limits stated, activation in README.",
+      "events": [
+       {
+        "id": "r0020",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 67,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. hooks/pre-commit states coverage and limits (:9-19) and reports a match number and category, never the value; bash hooks/test-pre-commit.sh: 27 passed, 0 failed. The allowlist is line-global (documented at :22-29); activation is manual (:4-7) and README does not say how. Serves the checkable-tool goal.",
+        "next": "Add the activation line to README (activation-readme).",
+        "confidence": "high",
+        "evidence": [
+         "hooks/pre-commit:9",
+         "hooks/pre-commit:4",
+         "hooks/test-pre-commit.sh"
+        ],
+        "v1": {
+         "harness-passes": true,
+         "limits-documented": true,
+         "activation-readme": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0047",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 9.0, weight 4. hooks/pre-commit states coverage and limits (:9-19) and reports a match number and category, never the value; harness 27 passed, 0 failed at HEAD. README.md:64 now gives the activation command and points at the limits. The allowlist is still line-global (documented at :22-29). Serves the checkable-tool goal; a reader can now turn it on.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "hooks/pre-commit:9",
+         "README.md:64",
+         "hooks/test-pre-commit.sh"
+        ],
+        "v1": {
+         "harness-passes": true,
+         "limits-documented": true,
+         "activation-readme": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "harness-passes",
+         "text": "27-case harness passes"
+        },
+        {
+         "id": "limits-documented",
+         "text": "Coverage limits documented"
+        },
+        {
+         "id": "activation-readme",
+         "text": "README says how to activate the hook"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "verify.lint",
+      "name": "Lint",
+      "planned": "Clean on a stated rule set, with a config.",
+      "events": [
+       {
+        "id": "r0021",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 63,
+        "vision": 0,
+        "why": "Polish craft 6.0, fit 6.5, weight 2. No lint config in the repo. ruff 0.16.9 with its defaults reports 20 findings (9 PLW1510, 2 PLR0124 which are intentional NaN checks at adjudicator/trio_adjudicate.py:119, 2 I001, 1 F541, others); with the classic E4/E7/E9/F set, 1 (F541 at pipeline/bin/generate_converged_report.py:132). Partly serves: a reviewer running ruff sees noise.",
+        "next": "Fix F541 now (f-set-clean); a lint config is a Round 2 choice (config).",
+        "confidence": "high",
+        "evidence": [
+         "pipeline/bin/generate_converged_report.py:132",
+         "adjudicator/trio_adjudicate.py:119"
+        ],
+        "v1": {
+         "f-set-clean": false,
+         "config": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0048",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.0, weight 2. ruff E4/E7/E9/F is clean at HEAD (F541 fixed at pipeline/bin/generate_converged_report.py:132). ruff 0.16.9 defaults still report 19 (9 PLW1510, 2 PLR0124 that are intentional NaN checks at adjudicator/trio_adjudicate.py:119, 2 I001, others). No lint config in the repo. Partly serves: the classic set is clean, the broader default is not agreed.",
+        "next": "Agree a rule set with the owner and add a config (config).",
+        "confidence": "high",
+        "evidence": [
+         "pipeline/bin/generate_converged_report.py:132",
+         "adjudicator/trio_adjudicate.py:119"
+        ],
+        "v1": {
+         "f-set-clean": true,
+         "config": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "f-set-clean",
+         "text": "Clean on ruff E4/E7/E9/F"
+        },
+        {
+         "id": "config",
+         "text": "Lint config in repo"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "verify.local-check",
+      "name": "Local check script",
+      "planned": "One command, documented, fast.",
+      "events": [
+       {
+        "id": "r0022",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.5, weight 3. bin/check.sh runs pytest then the hook harness with a PYTHON override (bin/check.sh:5-7); about 4 s. No CI by house rule (CLAUDE.md:28). Serves the no-CI rule well.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "bin/check.sh:5",
+         "CLAUDE.md:28"
+        ],
+        "v1": {
+         "one-command": true,
+         "documented": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0049",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.5, weight 3. bin/check.sh runs pytest then the hook harness with a PYTHON override (bin/check.sh:5-7); about 4 s. No CI by house rule (CLAUDE.md:28). Serves the no-CI rule well.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "bin/check.sh:5",
+         "CLAUDE.md:28"
+        ],
+        "v1": {
+         "one-command": true,
+         "documented": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "one-command",
+         "text": "One command runs everything"
+        },
+        {
+         "id": "documented",
+         "text": "Documented in README"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "verify.reproducibility",
+      "name": "Requirements and expected output",
+      "planned": "Tested versions and expected counts stated.",
+      "events": [
+       {
+        "id": "r0023",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 63,
+        "vision": 0,
+        "why": "Polish craft 6.0, fit 6.5, weight 3. No stated Python version or test dependency (only pytest beyond the standard library); README.md:39 gives the command but not the expected output. Partly serves: runs, but a reader cannot tell a good run.",
+        "next": "State tested versions and counts in the quick start (requirements-stated, expected-output).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:39",
+         "bin/check.sh"
+        ],
+        "v1": {
+         "requirements-stated": false,
+         "expected-output": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0050",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.0, weight 3. README.md:9 names Python 3 with pytest, bash and git, the tested versions (Python 3.13, pytest 9.1, Linux) and the optional jsonschema; README.md:17 gives the expected counts. Only one platform and version were tested. Serves a reader on another machine.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:9",
+         "README.md:17"
+        ],
+        "v1": {
+         "requirements-stated": true,
+         "expected-output": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "requirements-stated",
+         "text": "Tested Python and pytest versions stated"
+        },
+        {
+         "id": "expected-output",
+         "text": "Expected pass counts stated"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "hygiene",
+    "name": "Repo hygiene and safety",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "hygiene.privacy-public",
+      "name": "Privacy in a public repo",
+      "planned": "Only deliberate, owner-approved personal data.",
+      "events": [
+       {
+        "id": "r0009",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 4. No employer named; hook rules find no secrets. The author name is public (README.md:42, LICENSE:3). The page carries a contact address on purpose, allowlisted for the hook (docs/index.md:20). A policy comment mentions the owner's plan tier (adjudicator/trio_policy.json:37) and the changelog writer records the owner's first name (adjudicator/trio_weight_apply.py:328). Serves the public-flip goal; the contact address is a deliberate owner choice.",
+        "next": "Owner confirms the page contact address (owner-reviewed).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/index.md:20",
+         "adjudicator/trio_policy.json:37",
+         "adjudicator/trio_weight_apply.py:328"
+        ],
+        "v1": {
+         "hook-clean": true,
+         "owner-reviewed": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0036",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 4. No employer named; hook rules find no secrets. The author name is public (README.md:106, LICENSE:3). The page carries a contact address on purpose, allowlisted for the hook (docs/index.md:20). A policy comment mentions the owner's plan tier (adjudicator/trio_policy.json:37) and the changelog writer records the owner's first name (adjudicator/trio_weight_apply.py:328). Serves the public-flip goal; the contact address is a deliberate owner choice.",
+        "next": "Owner confirms the page contact address (owner-reviewed).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/index.md:20",
+         "adjudicator/trio_policy.json:37",
+         "adjudicator/trio_weight_apply.py:328"
+        ],
+        "v1": {
+         "hook-clean": true,
+         "owner-reviewed": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "hook-clean",
+         "text": "No secrets or stray PII"
+        },
+        {
+         "id": "owner-reviewed",
+         "text": "Owner has confirmed the published contact address"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "hygiene.security",
+      "name": "Security",
+      "planned": "No open security items.",
+      "events": [
+       {
+        "id": "r0010",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 3. Subprocess calls use list arguments (adjudicator/trio_weight_apply.py:97); refusals exit non-zero; the hook never echoes matched values. A security item is held for the owner (local CLI, low severity). Serves the safety story; one held item.",
+        "next": "Owner decides the fix for the held item (held-item).",
+        "confidence": "medium",
+        "evidence": [
+         "adjudicator/trio_weight_apply.py:97",
+         "hooks/pre-commit"
+        ],
+        "v1": {
+         "list-args": true,
+         "held-item": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0037",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 3. Subprocess calls use list arguments (adjudicator/trio_weight_apply.py:97); refusals exit non-zero; the hook never echoes matched values. A security item is held for the owner (local CLI, low severity). Serves the safety story; one held item.",
+        "next": "Owner decides the fix for the held item (held-item).",
+        "confidence": "medium",
+        "evidence": [
+         "adjudicator/trio_weight_apply.py:97",
+         "hooks/pre-commit"
+        ],
+        "v1": {
+         "list-args": true,
+         "held-item": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "list-args",
+         "text": "Subprocess calls use list arguments"
+        },
+        {
+         "id": "held-item",
+         "text": "Held item closed"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "hygiene.tree-hygiene",
+      "name": "Tree hygiene",
+      "planned": "No stray files, caches ignored.",
+      "events": [
+       {
+        "id": "r0011",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 2. .gitignore covers caches (.gitignore:1-3); 28 tracked files, none generated or stray. adjudicator/trio_weight_apply.py has a shebang but is not executable (ruff EXE001). Serves a clean first look.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         ".gitignore:1",
+         "adjudicator/trio_weight_apply.py:1"
+        ],
+        "v1": {
+         "no-stray": true,
+         "ignore-caches": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0038",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 2. .gitignore covers caches (.gitignore:1-3); 28 tracked files, none generated or stray. adjudicator/trio_weight_apply.py has a shebang but is not executable (ruff EXE001). Serves a clean first look.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         ".gitignore:1",
+         "adjudicator/trio_weight_apply.py:1"
+        ],
+        "v1": {
+         "no-stray": true,
+         "ignore-caches": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "no-stray",
+         "text": "No stray or generated files"
+        },
+        {
+         "id": "ignore-caches",
+         "text": "Caches ignored"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "hygiene.license-meta",
+      "name": "License visibility",
+      "planned": "License named in README.",
+      "events": [
+       {
+        "id": "r0012",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 0,
+        "why": "Polish craft 7.5, fit 7.5, weight 2. MIT LICENSE present (LICENSE:1-3); README does not name the license. Serves reuse.",
+        "next": "Add a license line (license-in-readme).",
+        "confidence": "high",
+        "evidence": [
+         "LICENSE:1"
+        ],
+        "v1": {
+         "license-in-readme": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0039",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 2. README.md:102 names the MIT license and points at LICENSE (LICENSE:1-3, unchanged). Serves reuse.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:102",
+         "LICENSE:1"
+        ],
+        "v1": {
+         "license-in-readme": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "license-in-readme",
+         "text": "README names the license"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "hygiene.house-rules",
+      "name": "House rules kept",
+      "planned": "Every user-facing file follows the house rules.",
+      "events": [
+       {
+        "id": "r0013",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.5, weight 2. CLAUDE.md:25-40 sets clear rules and invariants. The em-dash rule holds in README and the page (0 each) but not in protocol/ and pipeline/templates/ (125 in total). Serves the agent-discipline story partly.",
+        "next": "Em-dash pass on protocol and templates with the oracle run (rules-kept).",
+        "confidence": "high",
+        "evidence": [
+         "CLAUDE.md:25",
+         "protocol/SKILL.md"
+        ],
+        "v1": {
+         "rules-written": true,
+         "rules-kept": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0040",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.5, weight 2. CLAUDE.md:25-40 sets clear rules and invariants. The em-dash rule holds in README and the page (0 each) but not in protocol/ and pipeline/templates/ (125 in total). Serves the agent-discipline story partly.",
+        "next": "Em-dash pass on protocol and templates with the oracle run (rules-kept).",
+        "confidence": "high",
+        "evidence": [
+         "CLAUDE.md:25",
+         "protocol/SKILL.md"
+        ],
+        "v1": {
+         "rules-written": true,
+         "rules-kept": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "rules-written",
+         "text": "Rules written down"
+        },
+        {
+         "id": "rules-kept",
+         "text": "Rules kept in every user-facing file"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "showcase",
+    "name": "Showcase readiness",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "showcase.first-impression",
+      "name": "Two-minute impression",
+      "planned": "Idea, a runnable example, the checked numbers and status, on the first screen.",
+      "events": [
+       {
+        "id": "r0016",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 33,
+        "why": "Polish craft 7.0, fit 7.0, weight 5. README.md:3 has a strong opening and links the write-up; the write-up is strong (docs/index.md). In the README a reviewer sees no example, no result numbers and no status, so the code's behaviour is visible only through tests. Partly serves: the idea lands, the code does not show itself.",
+        "next": "Add the example and a short results block (example, numbers).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:3",
+         "docs/index.md"
+        ],
+        "v1": {
+         "hook": true,
+         "example": false,
+         "numbers": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0043",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.0, weight 5. The first screen now has the hook (README.md:3), a dated status with the checked counts (README.md:5), a three-command quick start (README.md:7-17) and, just below, a runnable example with its output (README.md:19-46). The defect story's numbers still live only on the page. Serves the showcase bar: the idea and the code both show themselves.",
+        "next": "Hold; story records tracked under writeup-checkable.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:3",
+         "README.md:5",
+         "README.md:19"
+        ],
+        "v1": {
+         "hook": true,
+         "example": true,
+         "numbers": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "hook",
+         "text": "Opening says what and why"
+        },
+        {
+         "id": "example",
+         "text": "A runnable example with output"
+        },
+        {
+         "id": "numbers",
+         "text": "Checked numbers on the first screen"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "showcase.try-it",
+      "name": "Runnable example",
+      "planned": "A copy-paste example with its real output.",
+      "events": [
+       {
+        "id": "r0017",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 53,
+        "vision": 0,
+        "why": "Polish craft 5.0, fit 5.5, weight 4. No usage example in README; tests are the only usage docs (tests/test_trio_adjudicate.py:116-185). Does not yet serve a reader who wants to see it work.",
+        "next": "Add a five-line example with its real output (example, output-shown).",
+        "confidence": "high",
+        "evidence": [
+         "tests/test_trio_adjudicate.py:116",
+         "README.md:5"
+        ],
+        "v1": {
+         "example": false,
+         "output-shown": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0044",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. README.md:19-46 gives a copy-paste adjudicator example and its real output, run at HEAD from the repo root, then says in plain words what each verdict means. Serves a reader who wants to see it work.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:19",
+         "README.md:46",
+         "adjudicator/trio_adjudicate.py"
+        ],
+        "v1": {
+         "example": true,
+         "output-shown": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "example",
+         "text": "Copy-paste example in README"
+        },
+        {
+         "id": "output-shown",
+         "text": "Real output shown"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "showcase.status",
+      "name": "Status line",
+      "planned": "One line on status.",
+      "events": [
+       {
+        "id": "r0018",
+        "type": "review",
+        "t": "2026-12-12T05:30Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 55,
+        "vision": 0,
+        "why": "Polish craft 5.0, fit 6.0, weight 2. No status or maintenance line anywhere; the page is dated June 2026 (docs/index.md:3). Partly serves.",
+        "next": "Add a status line (status-line).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:3",
+         "README.md:42"
+        ],
+        "v1": {
+         "status-line": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals.md"
+       },
+       {
+        "id": "r0045",
+        "type": "review",
+        "t": "2026-12-12T05:33Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 100,
+        "why": "Polish craft 7.5, fit 7.5, weight 2. README.md:5 gives the publish month and the date the checks last passed. It does not say whether changes are expected. Serves a reader deciding whether the repo is alive.",
+        "next": "Owner may add a maintenance intent line.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:5"
+        ],
+        "v1": {
+         "status-line": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_trust-weighted-evals_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "status-line",
+         "text": "Status line in README"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   }
+  ],
+  "rubric": {
+   "version": 2,
+   "t": "2026-12-12T05:30Z",
+   "src": ".github/polish/dossier/rubric.json"
+  }
+ }
+}

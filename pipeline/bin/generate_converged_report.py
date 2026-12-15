@@ -129,7 +129,7 @@ def main(argv: list[str]) -> int:
     state = json.loads(args.state.read_text())
     history = state.get("history", []) or []
     if not history:
-        print(f"ERROR: state file has no history entries; nothing to converge", file=sys.stderr)
+        print("ERROR: state file has no history entries; nothing to converge", file=sys.stderr)
         return 1
 
     last = history[-1]
